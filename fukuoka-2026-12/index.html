@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="robots" content="noindex, nofollow" />
+<title>후쿠오카 2박 3일 · 2026.12.04–12.06</title>
+<meta name="description" content="2026년 12월 4–6일 후쿠오카 2박 3일. 기본 정보(항공·숙소·날씨·준비물) / 숙소 기준 장소 지도·리스트 / 경비 정산 세 탭." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="후쿠오카 2박 3일" />
+<meta property="og:title" content="후쿠오카 2박 3일 · 2026.12.04–12.06" />
+<meta property="og:description" content="성인 2명 · 나카스 숙소 기준 먹방·쇼핑 장소 24곳과 경비 정산. 기본 정보 / 장소 / 정산." />
+<meta property="og:image" content="https://hy-gg10.github.io/trips/fukuoka-2026-12/assets/hotel-1.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="800" />
+<meta property="og:url" content="https://hy-gg10.github.io/trips/fukuoka-2026-12/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#667085; --muted2:#98a2b3;
+    --line:#e9edf3; --line2:#d7dde7; --surface:#f7f8fb; --surface2:#eef1f6;
+    --accent:#1d4ed8; --accent-soft:#eef3ff;
+    --eat:#b45309; --eat-bg:#fff5e6;
+    --shop:#6d28d9; --shop-bg:#f4eeff;
+    --move:#475569; --move-bg:#eef1f6;
+    --stay:#1d4ed8; --stay-bg:#eaf1ff;
+    --see:#0b7a55; --see-bg:#e7f7ee;
+    --pos:#0b8a5b; --neg:#d14334;
+    --r:16px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -20px rgba(15,23,42,.35);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#fff; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Hiragino Sans","Noto Sans JP",sans-serif;
+    font-size:15px; line-height:1.62; letter-spacing:-.01em;
+    word-break:keep-all; overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%}
+  a{color:var(--accent); text-decoration:none}
+  h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-.035em; font-weight:800}
+  p{margin:0}
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px}
+  @media(min-width:820px){ .wrap{padding:0 24px} }
+
+  /* ── 상단 히어로 ───────────────────────── */
+  .hero{padding:20px 0 8px}
+  .eyebrow{font-size:10.5px; font-weight:900; letter-spacing:.16em; color:var(--accent); text-transform:uppercase}
+  .hero h1{font-size:27px; font-weight:900; letter-spacing:-.05em; margin-top:5px}
+  .hero h1 em{font-style:normal; color:var(--accent)}
+  .meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .meta span{font-size:11.5px; font-weight:800; color:#54606f; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px 9px}
+  .hband{margin-top:13px; border-radius:16px; overflow:hidden; position:relative; background:var(--surface2)}
+  .hband img{width:100%; height:108px; object-fit:cover}
+  .hband figcaption{position:absolute; left:9px; bottom:9px; background:rgba(9,14,26,.6); color:#fff; font-size:10px; font-weight:800; padding:4px 8px; border-radius:8px; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+  @media(min-width:820px){
+    .hero{padding:30px 0 12px}
+    .hero h1{font-size:36px}
+    .hband img{height:200px}
+  }
+
+  /* ── 3탭 ─────────────────────────────── */
+  .tabin{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; margin:0}
+  .tabbar{
+    position:sticky; top:0; z-index:60; padding:7px 0;
+    background:rgba(255,255,255,.94); border-bottom:1px solid var(--line);
+    -webkit-backdrop-filter:saturate(180%) blur(13px); backdrop-filter:saturate(180%) blur(13px);
+  }
+  .seg{display:grid; grid-template-columns:repeat(3,1fr); gap:3px; background:var(--surface2); border-radius:14px; padding:4px}
+  .seg label{
+    display:flex; align-items:center; justify-content:center; gap:4px; height:40px; border-radius:11px;
+    font-size:12px; font-weight:900; color:#5a6472; cursor:pointer; letter-spacing:-.02em;
+    -webkit-tap-highlight-color:transparent; transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .seg label .ic{font-size:13px; line-height:1}
+  #tab-info:checked ~ .tabbar label[for="tab-info"],
+  #tab-plan:checked ~ .tabbar label[for="tab-plan"],
+  #tab-money:checked ~ .tabbar label[for="tab-money"]{
+    background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(15,23,42,.16);
+  }
+  .pane{display:none; padding:4px 0 44px}
+  #tab-info:checked ~ main #pane-info,
+  #tab-plan:checked ~ main #pane-plan,
+  #tab-money:checked ~ main #pane-money{display:block}
+
+  /* ── 공통 ───────────────────────────── */
+  .ph{margin:16px 0 10px}
+  .ph .k{font-size:10px; font-weight:900; letter-spacing:.15em; color:var(--muted2); text-transform:uppercase}
+  .ph h2{font-size:19px; margin-top:2px}
+  .ph p{font-size:12.5px; color:var(--muted); margin-top:4px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:15px; box-shadow:var(--shadow)}
+  .card + .card, .card + .igrid, .igrid + .card{margin-top:12px}
+  .cl{display:flex; align-items:baseline; gap:6px; font-size:13px; font-weight:900; letter-spacing:-.02em; color:var(--ink); margin-bottom:11px}
+  .note{font-size:11.5px; color:var(--muted); line-height:1.62; margin-top:9px}
+  .note b{color:var(--ink2)}
+  .igrid{display:grid; gap:12px}
+  @media(min-width:760px){ .igrid{grid-template-columns:1fr 1fr; align-items:start} }
+
+  /* 항공 */
+  .flt{display:grid; grid-template-columns:1fr 72px 1fr; align-items:center; gap:6px; padding:9px 0; border-bottom:1px dashed var(--line)}
+  .flt:last-of-type{border-bottom:0}
+  .flt .ap{font-size:20px; font-weight:900; letter-spacing:-.035em; font-variant-numeric:tabular-nums}
+  .flt .ap small{display:block; font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:0; margin-top:1px}
+  .flt .r{text-align:right}
+  .arw{position:relative; height:1px; background:var(--line2); margin:0 2px}
+  .arw::after{content:''; position:absolute; right:-1px; top:-3.5px; border:3.5px solid transparent; border-left-color:var(--line2)}
+  .arw span{position:absolute; left:50%; top:-19px; transform:translateX(-50%); font-size:9.5px; font-weight:900; letter-spacing:.06em; color:var(--accent); background:#fff; padding:1px 3px; white-space:nowrap}
+  .facts{display:grid; gap:7px}
+  .fact{display:grid; grid-template-columns:58px 1fr; gap:8px; font-size:12.5px; line-height:1.5}
+  .fact b{font-size:10px; font-weight:900; letter-spacing:.06em; color:var(--muted2); text-transform:uppercase; padding-top:2px}
+  .fact span{color:var(--ink2)}
+  .fact span b{font-size:12.5px; letter-spacing:0; color:var(--ink); text-transform:none; padding:0}
+
+  /* 날씨 */
+  .wx{display:grid; grid-template-columns:50px 1fr auto; gap:9px; align-items:center; padding:8px 0; border-top:1px solid var(--line)}
+  .wx:first-child{border-top:0}
+  .wx .d{font-size:11.5px; font-weight:900; color:var(--muted)}
+  .wx .c{font-size:13px; font-weight:800}
+  .wx .c i{display:block; font-style:normal; font-size:10.5px; font-weight:600; color:var(--muted); margin-top:1px}
+  .wx .t{text-align:right; font-size:13px; font-weight:900; font-variant-numeric:tabular-nums}
+  .wx .t i{display:block; font-style:normal; font-size:10px; font-weight:700; color:var(--muted2)}
+
+  /* 체크리스트 */
+  .progline{display:flex; align-items:center; gap:10px; margin:2px 0 8px}
+  .prog{flex:1; height:6px; border-radius:999px; background:var(--surface2); overflow:hidden}
+  .prog i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+  .progtxt{font-size:11px; font-weight:900; color:var(--muted); font-variant-numeric:tabular-nums}
+  .ck{display:grid}
+  .ck label{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--line); cursor:pointer}
+  .ck label:first-child{border-top:0}
+  .ck input{
+    -webkit-appearance:none; appearance:none; flex:0 0 20px; width:20px; height:20px; margin:1px 0 0;
+    border:1.5px solid var(--line2); border-radius:6px; background:#fff; position:relative; cursor:pointer;
+  }
+  .ck input:checked{background:var(--accent); border-color:var(--accent)}
+  .ck input:checked::after{content:''; position:absolute; left:5px; top:2px; width:5px; height:9px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .ck .txt{font-size:12.5px; font-weight:700; line-height:1.45; color:var(--ink2)}
+  .ck .txt i{display:block; font-style:normal; font-size:11px; font-weight:600; color:var(--muted); margin-top:2px; line-height:1.5}
+  .ck input:checked ~ .txt{color:var(--muted2); text-decoration:line-through}
+
+  /* 공지사항 */
+  .ncard{padding:17px}
+  .nt-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:12px}
+  .nt-head h3{font-size:14.5px; font-weight:900; letter-spacing:-.03em}
+  .nt-head p{font-size:11.5px; color:var(--muted); margin-top:3px}
+  .nt-count{flex:0 0 auto; font-size:10.5px; font-weight:900; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:3px 9px; margin-top:1px}
+  .ntlist{display:grid; gap:8px}
+  .nt{border:1px solid var(--line); border-radius:12px; padding:12px 13px; background:#fff}
+  .nt-h{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .nt-h b{font-size:10.5px; font-weight:900; color:var(--accent); background:var(--accent-soft); border-radius:6px; padding:2px 7px}
+  .nt-h span{font-size:10.5px; font-weight:700; color:var(--muted2); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .nt-b{font-size:13px; color:var(--ink); line-height:1.6; margin-top:8px; white-space:pre-wrap}
+  .nt-a{display:flex; gap:13px; margin-top:9px}
+  .nt-a .mp{border:0; background:none; height:auto; padding:0; font-size:11px; font-weight:800; color:var(--muted2); border-radius:0}
+  .nt-a .mp:active{background:none; color:var(--ink)}
+  .nt-form{margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
+  .copyta.nt-input{min-height:110px; background:#fff}
+
+  /* 장소 — 필터 칩 */
+  .fch{display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .fch::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line2); background:#fff;
+    border-radius:999px; padding:7px 12px; font:inherit; font-size:12px; font-weight:800; color:#5a6472;
+    cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;
+  }
+  .chip b{font-size:10.5px; font-weight:900; color:var(--muted2); font-variant-numeric:tabular-nums}
+  .chip.on{background:var(--ink); border-color:var(--ink); color:#fff}
+  .chip.on b{color:#cbd5e1}
+  .chip.reset{margin-left:auto; border-style:dashed; color:var(--accent); border-color:#b9c8ff}
+
+  /* 장소 — 지도 */
+  .mapwrap{scroll-margin-top:62px; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; box-shadow:var(--shadow)}
+  .tmap{width:100%; height:360px; background:var(--surface2); z-index:1}
+  @media(min-width:820px){ .tmap{height:460px} }
+  .mapbar{display:flex; flex-wrap:wrap; gap:10px; padding:8px 12px; border-top:1px solid var(--line); font-size:10.5px; font-weight:800; color:var(--muted)}
+  .mapbar .lg{display:inline-flex; align-items:center; gap:5px}
+  .mapbar .dot{display:inline-block; width:9px; height:9px; border-radius:50%}
+  .mapbar .hint{margin-left:auto; color:var(--muted2); font-weight:700}
+  .dot.must{background:#1d4ed8}
+  .dot.rec{background:#0b8a5b}
+  .dot.hotel{background:#0f172a}
+  .mapfail{padding:22px 16px; text-align:center; font-size:12px; color:var(--muted); background:var(--surface)}
+  .mapfail b{display:block; font-size:13px; color:var(--ink); margin-bottom:4px}
+
+  /* 지도 핀 */
+  .mpin{
+    display:grid; place-items:center; width:22px; height:22px; border-radius:50%; border:2px solid #1d4ed8;
+    background:#fff; color:#1d4ed8; font-size:10.5px; font-weight:900; line-height:1; font-variant-numeric:tabular-nums;
+    box-shadow:0 1px 3px rgba(15,23,42,.28);
+  }
+  .mpin.rec{border-color:#0b8a5b; color:#0b7a55}
+  .mpin.hotel{width:26px; height:26px; border-radius:8px; border-color:#0f172a; background:#0f172a; color:#fff; font-size:12px}
+  .mpin.sel{background:#1d4ed8; color:#fff; box-shadow:0 0 0 4px rgba(29,78,216,.3), 0 3px 10px rgba(15,23,42,.45); transform:scale(1.1)}
+  .mpin.sel.rec{background:#0b8a5b; border-color:#0b8a5b}
+  .leaflet-container{font-family:inherit; background:#f2f4f8}
+  .leaflet-popup-content{margin:9px 11px; font-size:11.5px; font-weight:700; color:var(--ink); line-height:1.45}
+  .leaflet-popup-content b{display:block; font-size:12.5px}
+  .leaflet-container .leaflet-control-attribution{font-size:9px}
+
+  .mpin-wrap{background:none; border:0}
+
+  /* 장소 — 리스트 */
+  .lhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:18px 0 8px}
+  .lhead b{font-size:13px; font-weight:900}
+  .lhead span{font-size:10.5px; font-weight:700; color:var(--muted2)}
+  .spots{display:grid; gap:9px}
+  .spot{border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:var(--shadow); overflow:hidden}
+  .spot.sel{border-color:#b9c8ff; box-shadow:0 0 0 3px var(--accent-soft), var(--shadow)}
+  .sp-top{display:grid; grid-template-columns:1fr auto; gap:10px; padding:11px 12px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .sp-main{min-width:0}
+  .sp-hd{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+  .sp-hd h3{font-size:14.5px; letter-spacing:-.03em; line-height:1.3}
+  .sp-hd h3 small{font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:0; margin-left:3px}
+  .no{
+    flex:0 0 auto; display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 4px; border-radius:6px;
+    background:var(--accent); color:#fff; font-size:11px; font-weight:900; font-variant-numeric:tabular-nums;
+  }
+  .no.rec{background:#0b8a5b}
+  .sp-tags{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+  .tg{font-size:9.5px; font-weight:900; padding:2px 6px; border-radius:5px; color:#54606f; background:var(--surface2)}
+  .tg.k-must{color:#1d4ed8; background:var(--accent-soft)}
+  .tg.k-rec{color:#0b7a55; background:var(--see-bg)}
+  .sp-route{margin-top:7px; padding:6px 8px; border-radius:8px; background:var(--surface); font-size:11px; color:var(--ink2); line-height:1.5}
+  .sp-route b{display:inline-block; font-size:9.5px; font-weight:900; letter-spacing:.04em; color:var(--muted2); margin-right:6px}
+  .sp-route .rt{display:block}
+  .sp-route .rt + .rt{margin-top:1px}
+  .sp-line{font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.5}
+  .sp-line b{color:var(--ink2); font-weight:800}
+  .sp-act{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .sp-th{width:74px; height:74px; border-radius:10px; object-fit:cover; background:var(--surface2); align-self:start}
+  @media(max-width:400px){ .sp-th{width:62px; height:62px} }
+  .mnote{font-size:10.5px; color:var(--muted2); line-height:1.6; margin-top:14px}
+
+  .mp{
+    display:inline-flex; align-items:center; gap:3px; height:27px; padding:0 8px; border-radius:7px;
+    border:1px solid var(--line2); background:#fff; font-size:10.5px; font-weight:800; color:var(--ink2); white-space:nowrap;
+  }
+  .mp:active{background:var(--surface)}
+  details.more{margin-top:3px}
+  details.more summary{
+    list-style:none; cursor:pointer; font-size:10.5px; font-weight:800; color:var(--muted2);
+    display:inline-flex; gap:3px; align-items:center; padding:3px 0;
+  }
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:'▾'; font-size:9px}
+  details.more[open] summary::after{content:'▴'}
+  .dbody{font-size:11.5px; color:var(--ink2); line-height:1.65; margin-top:4px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:9px 10px}
+  .dbody b{color:var(--ink)}
+  .dbody p + p{margin-top:5px}
+  .dbody .alt{margin-top:6px; padding-top:6px; border-top:1px dashed var(--line2); color:var(--muted)}
+  .px{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:7px}
+  .px img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:8px}
+  .px.one{grid-template-columns:1fr}
+  .px.one img{aspect-ratio:16/10}
+
+  /* 정산 */
+  .hero2{border:1px solid var(--line); border-radius:18px; padding:16px; background:linear-gradient(180deg,#fff 0%,#fafcff 100%); box-shadow:var(--shadow)}
+  .hero2 .lbl{font-size:10px; font-weight:900; letter-spacing:.14em; color:var(--muted2); text-transform:uppercase}
+  .transfer{display:flex; align-items:center; gap:7px; font-size:14px; font-weight:900; color:var(--ink2); margin-top:11px; flex-wrap:wrap}
+  .transfer .who{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:2px 8px; color:var(--ink)}
+  .transfer .ar{color:var(--accent); font-weight:900}
+  .heroamt{font-size:clamp(29px,8.4vw,40px); font-weight:900; letter-spacing:-.05em; font-variant-numeric:tabular-nums; line-height:1.05; margin-top:3px}
+  .heroamt.done{color:var(--pos); font-size:clamp(24px,6.4vw,32px)}
+  .hcap{font-size:11.5px; color:var(--muted); margin-top:4px}
+  .hstats{display:grid; grid-template-columns:1fr 1fr; gap:9px 10px; margin-top:13px; padding-top:12px; border-top:1px dashed var(--line2)}
+  .hstat b{display:block; font-size:10px; font-weight:800; color:var(--muted2)}
+  .hstat span{display:block; font-size:14.5px; font-weight:900; font-variant-numeric:tabular-nums; margin-top:1px}
+  .hbtns{display:grid; gap:7px; margin-top:13px}
+  @media(min-width:560px){ .hbtns{grid-template-columns:1fr auto} }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:5px; height:44px; padding:0 15px;
+    border-radius:11px; border:1px solid var(--line2); background:#fff; font:inherit; font-size:13.5px;
+    font-weight:900; color:var(--ink); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:active{background:#1a45c0}
+  .btn.ghost{color:var(--muted); border-color:var(--line2); background:#fff}
+  .btn.danger{color:var(--neg); border-color:#f2c9c3; background:#fff}
+  .btn.wide{width:100%}
+  .btn.sm{height:36px; font-size:12px; padding:0 11px; border-radius:9px}
+
+  .people{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+  .person{border:1px solid var(--line); border-radius:13px; padding:11px; background:#fff}
+  .person .nm{font-size:12.5px; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .person dl{margin:7px 0 0; display:grid; gap:3px}
+  .person dl div{display:flex; justify-content:space-between; gap:6px; font-size:11px}
+  .person dt{color:var(--muted); white-space:nowrap}
+  .person dd{margin:0; font-weight:800; font-variant-numeric:tabular-nums; text-align:right}
+  .person .bal{margin-top:8px; font-size:11.5px; font-weight:900; padding:5px 6px; border-radius:8px; text-align:center}
+  .bal.pos{background:#e9f8f0; color:var(--pos)}
+  .bal.neg{background:#fdeeec; color:var(--neg)}
+  .bal.zero{background:var(--surface); color:var(--muted)}
+
+  .catsum{display:flex; flex-wrap:wrap; gap:5px; margin-top:11px}
+  .catsum span{font-size:11px; font-weight:700; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:4px 7px; color:var(--ink2); font-variant-numeric:tabular-nums}
+  .catsum span b{font-weight:900; color:var(--ink)}
+
+  .exform{margin-top:2px}
+  .fld{margin-top:13px}
+  .fld:first-child{margin-top:0}
+  .fl{display:block; font-size:10px; font-weight:900; letter-spacing:.09em; color:var(--muted2); text-transform:uppercase; margin-bottom:6px}
+  .amtbox{display:flex; align-items:center; gap:8px; border:1.5px solid var(--line2); border-radius:13px; padding:5px 5px 5px 12px; background:#fff}
+  .amtbox:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .amtbox .cu{font-size:17px; font-weight:900; color:var(--muted2)}
+  .amtbox input{flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:23px; font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums; padding:5px 0}
+  .amtbox input:focus{box-shadow:none; outline:0}
+  .amtbox input[type=text],.amtbox input[type=text]:focus{border:0; border-radius:0; box-shadow:none; height:auto; background:transparent; padding:5px 0; font-size:23px; font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+  .opts input,.cursel input,.who2 input,.splits input{outline:0}
+  .opts label input:focus-visible + span,.cursel input:focus-visible + span,
+  .who2 input:focus-visible + span,.splits input:focus-visible + .sp{box-shadow:0 0 0 3px var(--accent-soft)}
+  .cursel{display:flex; gap:2px; background:var(--surface2); border-radius:9px; padding:3px; flex:0 0 auto}
+  .cursel label{position:relative; display:block}
+  .cursel input{position:absolute; inset:0; opacity:0; margin:0}
+  .cursel span{display:grid; place-items:center; width:32px; height:30px; border-radius:7px; font-size:12.5px; font-weight:900; color:#6b7280; cursor:pointer}
+  .cursel input:checked + span{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(15,23,42,.18)}
+  .conv{font-size:11.5px; font-weight:800; color:var(--muted); margin-top:5px; padding-left:2px}
+  .conv b{color:var(--accent); font-variant-numeric:tabular-nums}
+
+  .opts{display:flex; flex-wrap:wrap; gap:5px}
+  .opts.g3{display:grid; grid-template-columns:repeat(3,1fr)}
+  .opts.g4{display:grid; grid-template-columns:repeat(4,1fr)}
+  .opts.g3 label,.opts.g4 label{display:block; min-width:0}
+  .opts.g3 span,.opts.g4 span{width:100%; justify-content:center; padding:8px 4px; gap:3px; overflow:hidden}
+  .opts label{position:relative; display:inline-flex}
+  .opts input{position:absolute; inset:0; opacity:0; margin:0}
+  .opts span{
+    display:inline-flex; align-items:center; gap:3px; border:1px solid var(--line2); background:#fff; border-radius:10px;
+    padding:8px 10px; font-size:12px; font-weight:800; color:#5a6472; cursor:pointer; white-space:nowrap;
+  }
+  .opts input:checked + span{background:var(--accent-soft); border-color:#b9c8ff; color:var(--accent)}
+  input[type=text],input[type=number]{
+    width:100%; height:44px; border:1.5px solid var(--line2); border-radius:11px; padding:0 12px;
+    font:inherit; font-size:16px; font-weight:700; color:var(--ink); background:#fff; outline:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  input[type=text]:focus,input[type=number]:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  input::placeholder{color:var(--muted2); font-weight:600}
+
+  .who2{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  .who2 label{position:relative; display:block}
+  .who2 input{position:absolute; inset:0; opacity:0; margin:0}
+  .who2 span{
+    display:flex; align-items:center; justify-content:center; height:46px; border:1.5px solid var(--line2);
+    border-radius:11px; font-size:14px; font-weight:900; color:#5a6472; background:#fff; cursor:pointer;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 8px;
+  }
+  .who2 input:checked + span{border-color:var(--accent); background:var(--accent-soft); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+
+  .splits{display:grid; gap:6px}
+  .splits label{position:relative; display:block}
+  .splits input{position:absolute; inset:0; opacity:0; margin:0}
+  .splits .sp{display:block; border:1.5px solid var(--line2); border-radius:11px; padding:8px 11px; background:#fff; cursor:pointer}
+  .splits .sp b{display:block; font-size:13px; font-weight:900; color:var(--ink)}
+  .splits .sp i{display:block; font-style:normal; font-size:11px; font-weight:600; color:var(--muted); margin-top:1px; line-height:1.45}
+  .splits input:checked + .sp{border-color:var(--accent); background:var(--accent-soft)}
+  .splits input:checked + .sp b{color:var(--accent)}
+
+  .fbtns{display:flex; gap:6px; margin-top:14px}
+  .fbtns .btn.primary{flex:1}
+  .msg{font-size:11.5px; font-weight:800; color:var(--pos); margin-top:8px; min-height:16px}
+  .msg.err{color:var(--neg)}
+
+  /* 지출 내역 */
+  .lgrid{margin-top:2px}
+  .dgh{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:13px 0 5px; border-bottom:1px solid var(--line)}
+  .dgh b{font-size:11.5px; font-weight:900; color:var(--ink)}
+  .dgh span{font-size:11px; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums}
+  .ex{
+    display:grid; grid-template-columns:26px 1fr auto; gap:8px; align-items:start; width:100%; text-align:left;
+    background:none; border:0; border-bottom:1px solid var(--line); padding:9px 0; font:inherit; color:inherit;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .ex:active{background:var(--surface)}
+  .exi{width:26px; height:26px; border-radius:8px; background:var(--surface); display:grid; place-items:center; font-size:13px; margin-top:1px}
+  .exl{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+  .exb{display:flex; flex-wrap:wrap; gap:3px; margin-top:3px}
+  .exb b,.exb i{font-style:normal; font-size:9.5px; font-weight:900; padding:1px 5px; border-radius:5px; letter-spacing:.01em}
+  .exb b{background:var(--surface2); color:#4b5563}
+  .exb i{background:var(--accent-soft); color:var(--accent)}
+  .exb i.per{background:#fff1ef; color:#b9382a}
+  .exa{text-align:right; white-space:nowrap}
+  .exa b{display:block; font-size:12.5px; font-weight:900; font-variant-numeric:tabular-nums}
+  .exa i{display:block; font-style:normal; font-size:10px; font-weight:700; color:var(--muted2); margin-top:2px}
+  .empty{border:1px dashed var(--line2); border-radius:12px; padding:19px 14px; text-align:center; color:var(--muted); font-size:12.5px; line-height:1.65; background:#fff}
+  .empty .em-t{font-size:12.5px; font-weight:900; color:var(--ink2)}
+  .empty .em-s{font-size:11.5px; color:var(--muted2); margin-top:2px}
+  .lhint{font-size:10.5px; color:var(--muted2); margin-top:9px; display:flex; align-items:center; gap:4px}
+
+  details.set{margin-top:12px; border:1px solid var(--line); border-radius:13px; background:#fff}
+  details.set summary{list-style:none; cursor:pointer; padding:12px 14px; font-size:12.5px; font-weight:800; color:var(--ink2); display:flex; align-items:center; gap:5px}
+  details.set summary::-webkit-details-marker{display:none}
+  details.set summary::after{content:'▾'; margin-left:auto; color:var(--muted2); font-size:10px}
+  details.set[open] summary::after{content:'▴'}
+  .setbody{padding:0 14px 14px; border-top:1px solid var(--line)}
+  .setlbl{font-size:10.5px; font-weight:900; letter-spacing:.06em; color:var(--muted2); text-transform:uppercase; margin:12px 0 6px}
+  .setbody .fbtns{flex-wrap:wrap; margin-top:11px}
+  #setSheetUrl{font-size:11.5px; font-weight:500; letter-spacing:0; color:var(--muted2)}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .copyta{width:100%; min-height:130px; border:1px solid var(--line2); border-radius:10px; padding:9px;
+    font-family:inherit; font-size:11.5px; line-height:1.6; color:var(--ink2); background:var(--surface); resize:vertical; outline:0}
+
+  .toast{
+    position:fixed; left:50%; bottom:20px; transform:translate(-50%,14px); z-index:99;
+    background:#0f172a; color:#fff; font-size:12.5px; font-weight:800; padding:10px 15px; border-radius:11px;
+    max-width:86vw; text-align:center; opacity:0; pointer-events:none; transition:opacity .2s,transform .2s;
+    box-shadow:0 10px 30px -12px rgba(15,23,42,.6);
+  }
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+
+  footer{border-top:1px solid var(--line); padding:18px 0 34px; margin-top:6px}
+  footer p{font-size:10.5px; color:var(--muted2); line-height:1.7}
+  footer p + p{margin-top:6px}
+  .footmeta{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px}
+  .footmeta span{font-size:10px; font-weight:800; color:var(--muted); background:var(--surface); border-radius:6px; padding:3px 7px}
+  .totop{display:inline-flex; align-items:center; height:30px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; font-size:11px; font-weight:800; color:var(--ink2); margin-top:12px}
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Fukuoka · 2026.12.04 — 12.06</p>
+    <h1>후쿠오카 <em>2박 3일</em></h1>
+    <div class="meta">
+      <span>성인 2명</span>
+      <span>OZ134 / OZ133</span>
+      <span>미쓰이 가든 호텔 나카스</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="hband">
+      <img src="./assets/deai-1.jpg" alt="밤에 불이 켜진 나카스 강변 후쿠하쿠 데아이바시 일루미네이션" />
+      <figcaption>나카스 강변 · 숙소에서 도보 3분</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- 탭 상태 (스크립트 없이도 동작) -->
+<input class="tabin" type="radio" name="tab" id="tab-info" checked />
+<input class="tabin" type="radio" name="tab" id="tab-plan" />
+<input class="tabin" type="radio" name="tab" id="tab-money" />
+
+<nav class="tabbar" aria-label="여행 정보 탭">
+  <div class="wrap">
+    <div class="seg">
+      <label for="tab-info"><span class="ic">📌</span>주요 정보</label>
+      <label for="tab-plan"><span class="ic">🗺️</span>장소</label>
+      <label for="tab-money"><span class="ic">💸</span>정산</label>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════ 탭 1 · 주요 정보 ══════════ -->
+<section class="pane" id="pane-info">
+  <div class="wrap">
+
+    <div class="ph">
+      <span class="k">01</span>
+      <h2>기본 정보</h2>
+      <p>항공 · 숙소 · 날씨 · 공지 · 준비물</p>
+    </div>
+
+    <div class="igrid">
+      <!-- 항공 -->
+      <div class="card">
+        <p class="cl">✈️ 항공 · 아시아나</p>
+        <div class="flt">
+          <div><div class="ap">13:10</div><small>ICN 인천 · 12/4 금</small></div>
+          <div class="arw"><span>OZ134</span></div>
+          <div class="r"><div class="ap">14:40</div><small>FUK 후쿠오카</small></div>
+        </div>
+        <div class="flt">
+          <div><div class="ap">15:50</div><small>FUK · 12/6 일</small></div>
+          <div class="arw"><span>OZ133</span></div>
+          <div class="r"><div class="ap">17:20</div><small>ICN 인천</small></div>
+        </div>
+        <div class="facts" style="margin-top:11px">
+          <div class="fact"><b>인원</b><span>성인 2명 · 이코노미</span></div>
+          <div class="fact"><b>체크인</b><span>온라인 체크인 <b>출발 48시간 전</b>부터 (OZ134는 12/2 13:10~)</span></div>
+          <div class="fact"><b>수하물</b><span>위탁 23kg 1개 + 기내 10kg · 보조배터리는 기내만</span></div>
+        </div>
+        <details class="more" style="margin-top:8px">
+          <summary>공항 동선 · 카운터 마감</summary>
+          <div class="dbody">
+            <p><b>인천 출발</b> — 위탁 수하물 카운터 수속은 출발 60분 전(12:10) 마감. 공항 도착 11:00 전후 권장.</p>
+            <p><b>후쿠오카 도착</b> — 국제선 터미널 지하철 없음. 1F 5번 승강장 무료 연결버스(5–7분 간격, 7–10분) → 국내선 → 지하철.</p>
+            <p><b>돌아오는 날</b> — 온라인 체크인 12/4 15:50부터. 위탁 수하물 카운터 마감 <b>14:50</b> — 13:20 국제선 도착 시 여유 90분.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- 숙소 -->
+      <div class="card">
+        <p class="cl">🏨 숙소 · 2박</p>
+        <div class="facts">
+          <div class="fact"><b>이름</b><span><b>미쓰이 가든 호텔 후쿠오카 나카스</b> · Mitsui Garden Hotel Fukuoka Nakasu</span></div>
+          <div class="fact"><b>주소</b><span>하카타구 나카스 5-5-1</span></div>
+          <div class="fact"><b>위치</b><span>지하철 공항선 <b>나카스카와바타역 2번 출구 도보 2분</b></span></div>
+          <div class="fact"><b>체크인</b><span>15:00 · 체크아웃 <b>11:00</b> (체크아웃일 12/6 프런트 짐 보관 무료)</span></div>
+          <div class="fact"><b>조식</b><span>1F 「오노노하나레」 06:30–11:00 (라스트 10:00) · 성인 2,860엔</span></div>
+        </div>
+        <div style="display:flex; gap:7px; align-items:center; margin-top:11px">
+          <img class="th" style="width:54px;height:54px;border-radius:10px;object-fit:cover" src="./assets/hotel-2.jpg" alt="미쓰이 가든 호텔 후쿠오카 나카스 객실" />
+          <div style="flex:1"></div>
+          <a class="mp" href="https://maps.google.com/?cid=6879780643892121841" target="_blank" rel="noopener">📍 숙소 지도</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 날씨 -->
+    <div class="card" style="margin-top:12px">
+      <p class="cl">🌤️ 날씨 · 12/4–12/6 (후쿠오카)</p>
+      <div class="wx">
+        <div class="d">12/4 금</div>
+        <div class="c">☀️ 맑음 <i>도착일</i></div>
+        <div class="t">19° / 10° <i>강수 0%</i></div>
+      </div>
+      <div class="wx">
+        <div class="d">12/5 토</div>
+        <div class="c">🌦️ 약한 비 가능 <i>야외 일정 단축</i></div>
+        <div class="t">22° / 9° <i>강수 54%</i></div>
+      </div>
+      <div class="wx">
+        <div class="d">12/6 일</div>
+        <div class="c">🌧️ 비 <i>조명·그릇 비닐 포장</i></div>
+        <div class="t">23° / 20° <i>강수 85%</i></div>
+      </div>
+      <p class="note">최저 9–10° · 최고 19–23°, <b>일교차 10–13°</b>. 얇은 겉옷과 <b>접이식 우산</b>을 챙기세요. 12/5–6 비 소식이 있어 실내 동선(텐진 지하상가·리버레인몰·캐널시티)을 함께 준비해 두면 좋아요.</p>
+      <p class="note" style="color:var(--muted2)"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · Apple Weather · 12월 1일 예보</p>
+    </div>
+
+    <!-- 공지사항 -->
+    <div class="card ncard" style="margin-top:12px" id="noticeCard">
+      <div class="nt-head">
+        <div>
+          <h3>공지사항</h3>
+          <p>일행과 함께 볼 내용을 남겨 보세요</p>
+        </div>
+        <span class="nt-count" id="noticeCount" hidden></span>
+      </div>
+      <div class="ntlist" id="noticeList"></div>
+      <div class="nt-form">
+        <div class="fld" style="margin-top:0">
+          <span class="fl">작성자</span>
+          <div class="who2" id="ntAuthors">
+            <label><input type="radio" name="ntauthor" value="0" checked /><span id="ntA1">나</span></label>
+            <label><input type="radio" name="ntauthor" value="1" /><span id="ntA2">동행</span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <span class="fl">내용</span>
+          <textarea class="copyta nt-input" id="noticeInput" placeholder="일행과 공유할 메모를 남겨 보세요"></textarea>
+        </div>
+        <div class="fbtns" style="margin-top:10px">
+          <button class="btn primary" type="button" id="noticeSave">등록</button>
+          <button class="btn ghost" type="button" id="noticeCancel" hidden>취소</button>
+        </div>
+        <p class="msg" id="noticeMsg" role="status"></p>
+      </div>
+    </div>
+
+    <!-- 사전 준비 -->
+    <div class="card" style="margin-top:12px">
+      <p class="cl">✅ 준비물 체크리스트</p>
+      <div class="progline">
+        <div class="prog"><i id="ckBar"></i></div>
+        <span class="progtxt" id="ckTxt">0 / 9</span>
+      </div>
+      <div class="ck" id="ckList">
+        <label><input type="checkbox" value="vjw" /><span class="txt">비짓재팬웹(Visit Japan Web) QR<i>입국심사·세관 QR 사전 발급 · 스크린샷 저장</i></span></label>
+        <label><input type="checkbox" value="esim" /><span class="txt">eSIM 또는 로밍<i>지도·번역 즉시 사용 — 사전 설치</i></span></label>
+        <label><input type="checkbox" value="money" /><span class="txt">트래블월렛·트래블로그 + 엔화 현금<i>야타이·시장·효탄 스시 일부 현금 결제</i></span></label>
+        <label><input type="checkbox" value="adapter" /><span class="txt">돼지코(110V) 어댑터<i>일본 100V·A형 — 충전기 100–240V 지원 확인</i></span></label>
+        <label><input type="checkbox" value="battery" /><span class="txt">보조배터리 (기내 반입)<i>위탁 수하물 반입 불가</i></span></label>
+        <label><input type="checkbox" value="passport" /><span class="txt">여권 유효기간<i>면세 계산(돈키호테·백화점) 시 필요</i></span></label>
+        <label><input type="checkbox" value="checkin" /><span class="txt">온라인 체크인 (12/2 13:10부터)<i>OZ134 — 여권정보 입력, 모바일 탑승권 저장</i></span></label>
+        <label><input type="checkbox" value="book" /><span class="txt">케이카 12/4 18:30 · 2명 예약 확인<i>금요일 저녁 — 사전 예약 필요</i></span></label>
+        <label><input type="checkbox" value="umbrella" /><span class="txt">접이식 우산 · 큰 가방<i>12/5–6 강수 / 명란·그릇·조명 부피 큼</i></span></label>
+      </div>
+    </div>
+
+    <details class="set">
+      <summary>여행 전 확인사항</summary>
+      <div class="setbody">
+        <div class="dbody" style="margin-top:12px">
+          <p><b>휴무</b> — 야나기바시 시장·무츠카도·왕교자는 일요일, 요시즈카 우나기야는 수요일이 휴무예요. 12/6(일)은 장어집만 영업하고 시장·무츠카도는 쉬어요.</p>
+          <p><b>영업시간</b> — 12월 1일 기준이에요. 연말 임시 휴무는 반영되지 않았으니 방문 전에 확인해 주세요.</p>
+          <p><b>비 오는 날</b> — 야나기바시는 30분으로 줄이고, 무츠카도·B.B.B는 택시로 5분 이동해 텐진 지하상가로. 다이묘는 마켓만 보고 리버레인몰·캐널시티는 실내 일정으로 바꾸면 편해요.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="set" id="setCard">
+      <summary>설정</summary>
+      <div class="setbody">
+        <p class="setlbl">여행자 이름</p>
+        <div class="two">
+          <label style="display:block">
+            <span class="fl">나</span>
+            <input type="text" id="setName1" placeholder="이름" autocomplete="off" />
+          </label>
+          <label style="display:block">
+            <span class="fl">동행</span>
+            <input type="text" id="setName2" placeholder="이름" autocomplete="off" />
+          </label>
+        </div>
+        <p class="setlbl" style="margin-top:15px">공유 시트 주소 <span style="font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted2)">· 기본 연결됨</span></p>
+        <input type="text" id="setSheetUrl" placeholder="기본 주소로 연결돼 있어요 (바꿀 때만 수정)" autocomplete="off" inputmode="url" />
+        <div class="fbtns">
+          <button class="btn sm" type="button" id="setSave">저장</button>
+          <button class="btn ghost sm" type="button" id="setSync">불러오기</button>
+          <button class="btn ghost sm" type="button" id="setClear">기본 주소로</button>
+        </div>
+        <p class="msg" id="setMsg" role="status"></p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══════════ 탭 2 · 장소 지도 ══════════ -->
+<section class="pane" id="pane-plan">
+  <div class="wrap">
+
+    <div class="ph">
+      <span class="k">02</span>
+      <h2>장소 지도 · 리스트</h2>
+      <p>숙소에서 가까운 24곳. 필터를 고르면 지도와 목록이 함께 바뀌고, 장소 하나를 누르면 그곳만 볼 수 있어요.</p>
+    </div>
+
+    <div class="fch" role="group" aria-label="장소 필터">
+      <button class="chip on" type="button" data-f="all" aria-pressed="true">전체 <b>24</b></button>
+      <button class="chip" type="button" data-f="must" aria-pressed="false">꼭 갈 곳 <b>4</b></button>
+      <button class="chip" type="button" data-f="rec" aria-pressed="false">가볼 만한 곳 <b>20</b></button>
+      <button class="chip" type="button" data-f="shop" aria-pressed="false">쇼핑 <b>14</b></button>
+      <button class="chip reset" type="button" id="fReset" hidden>선택 해제</button>
+    </div>
+
+    <div class="mapwrap">
+      <noscript><style>.tmap,.mapbar{display:none !important}</style>
+        <div class="mapfail"><p><b>지도를 표시할 수 없어요</b></p><p>아래 목록에서 장소와 길찾기를 확인해 주세요.</p></div>
+      </noscript>
+      <div id="tripMap" class="tmap" role="application" aria-label="숙소 기준 장소 지도"></div>
+      <div class="mapfail" id="mapFail" hidden>
+        <p><b>지도를 표시할 수 없어요</b></p>
+        <p>아래 목록에서 장소와 길찾기를 확인해 주세요.</p>
+      </div>
+      <div class="mapbar">
+        <span class="lg"><i class="dot must"></i>꼭 갈 곳</span>
+        <span class="lg"><i class="dot rec"></i>가볼 만한 곳</span>
+        <span class="lg"><i class="dot hotel"></i>숙소</span>
+        <span class="lg hint">겹친 핀은 확대</span>
+      </div>
+    </div>
+
+    <div class="lhead">
+      <b id="listTitle">전체 24곳</b>
+      <span>번호 = 지도 핀</span>
+    </div>
+
+    <div class="spots" id="spotList">
+
+      <article class="spot" data-id="keika" data-kind="must" data-lat="33.590061999999996" data-lng="130.405622">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no must">1</span>
+              <h3>케이카 <small>薪焼きともつ鍋 桂香</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-must">꼭 갈 곳</span><span class="tg">식사</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 9분 · 0.7km</span></p>
+            <p class="sp-line"><b>11:00–14:00 · 16:00–23:00</b> · 장작불 모츠나베 · 2인 2인분부터 · 예약 권장</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=5358744425147534719" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>니시나카스 1-13 1F. 흰 된장(白味噌)과 구운 간장(焦がし醤油) 두 종류. 자릿세 550엔, 1인 4,000–7,000엔. 금요일 저녁은 온라인 예약(당일 21시까지) 또는 전화 092-761-6811. 20세 미만 입장 불가.</p>
+                  <p class="alt">자리 없을 시 대안: 모츠나베 야마나카 아카사카점(택시 5분), 겐소 모츠나베 하카타역앞점(17:00–01:00).</p>
+                  <div class="px"><img src="./assets/keika-3.jpg" alt="케이카" loading="lazy" /><img src="./assets/keika-2.jpg" alt="케이카" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-0002 Fukuoka, Chuo Ward, Nishinakasu, 1−１３ 1F</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/keika-1.jpg" alt="케이카 매장 내부" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="bbb" data-kind="must" data-shop="1" data-lat="33.581928" data-lng="130.398088">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no must">2</span>
+              <h3>B.B.B POTTERS <small>B·B·B POTTERS</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-must">꼭 갈 곳</span><span class="tg">쇼핑</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 25분 · 1.8km · 택시 14분</span><span class="rt">지하철 中洲川端→天神(공항선 1정거장, 210엔) + 西鉄 天神→薬院(180엔) 총 15분·환승 1회, 薬院역에서 도보 6분</span></p>
+            <p class="sp-line"><b>11:00–19:00 매일</b> · 그릇 · 주방도구 · 리빙 2층 매장</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=9141068271221106114" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>야쿠인 1-8-8 2F. 1F 일본 도예 그릇·키친툴, 2F 리빙·패브릭·문구·카페. 구글 4.1(리뷰 786).</p>
+                  <p class="alt"><b>차별점</b> — 후쿠오카 도예·주방도구 전문 2층 매장, 백화점 식기관과 달리 생활 도예 중심. <b>추천</b> — 그릇·주방도구. 파손 방지를 위해 라핑 요청, 기내 반입. 무츠카도(도보 3분)와 묶어 방문.</p>
+                  <div class="px"><img src="./assets/bbbnew-3.jpg" alt="B.B.B POTTERS" loading="lazy" /><img src="./assets/bbbnew-2.jpg" alt="B.B.B POTTERS" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-0022 Fukuoka, Chuo Ward, Yakuin, 1-chōme−8−8 1 2F</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/bbbnew-1.jpg" alt="B.B.B POTTERS 야쿠인 매장 입구" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="kanetora" data-kind="must" data-lat="33.5872002" data-lng="130.40120299999998">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no must">3</span>
+              <h3>멘야 카네토라 텐진 본점 <small>麺屋 兼虎</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-must">꼭 갈 곳</span><span class="tg">식사</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 16분 · 1.1km · 택시 8분</span></p>
+            <p class="sp-line"><b>09:40–22:00</b> · 츠케멘 · 예약 불가 · 대기 20–40분</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=1615588943183878116" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>와타나베도리 4-9-18. 진한 츠케다레에 두툼한 면, 마지막에 스프 분할. 1인 1,000–1,500엔. 구글 4.3(리뷰 3,455).</p>
+                  <p class="alt">토요일 12시대 대기 20–40분. 도착 시 이름 기재 후 대기. 대기 40분 초과 시 대안: 효탄 스시 텐진 본점(11:30–15:00), 효탄 회전초밥(솔라리아스테이지 B2F), 하카타 잇소.</p>
+                  <div class="px"><img src="./assets/kanetora2-3.jpg" alt="멘야 카네토라 텐진 본점" loading="lazy" /><img src="./assets/kanetora2-2.jpg" alt="멘야 카네토라 텐진 본점" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-0004 Fukuoka, Chuo Ward, Watanabedōri, 4-chōme−9−１８ 福酒ビル 1F</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/kanetora2-1.jpg" alt="멘야 카네토라 텐진 본점 입구" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="lt" data-kind="must" data-shop="1" data-lat="33.5950067" data-lng="130.4058886">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no must">4</span>
+              <h3>LT LOTTO AND TRES · 토키네리 <small>리버레인몰 1F</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-must">꼭 갈 곳</span><span class="tg">쇼핑</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 3분 · 0.2km</span></p>
+            <p class="sp-line"><b>10:00–19:00 · 휴무 없음</b> · 조명 · 생활잡화 · 같은 층 두 곳</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=10480840974865455023" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>하카타 리버레인몰 1F. LT LOTTO AND TRES — 이사무 노구치 「AKARI」 종이 조명·일본/북유럽 가구. 토키네리 — 생활잡화·주방·바구니. 두 곳 30–40분.</p>
+                  <p class="alt"><b>차별점</b> — 이사무 노구치 AKARI와 생활잡화를 리버레인몰 1F 두 곳에서. <b>추천</b> — 조명·소품. AKARI는 택스리펀 불가, 종이 갓 — 계산 시 비닐 포장 요청. 대형 조명은 국제 배송 가능 여부 매장 확인.</p>
+                  <div class="px"><img src="./assets/tokineri-1.jpg" alt="LT LOTTO AND TRES · 토키네리" loading="lazy" /><img src="./assets/lt-3.jpg" alt="LT LOTTO AND TRES · 토키네리" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒812-0027 Fukuoka, Hakata Ward, Shimokawabatamachi, 3−１ 博多リバレインモール 1F</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/lt-2.jpg" alt="LT LOTTO AND TRES 매장의 종이 조명" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="fukuya" data-kind="rec" data-shop="1" data-lat="33.592050799999996" data-lng="130.4080741">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">5</span>
+              <h3>후쿠야 나카스 본점 <small>ふくや 中洲本店</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 6분 · 0.4km</span></p>
+            <p class="sp-line"><b>평일 09:00–22:00 · 토·일 09:30–18:00</b> · 명란 · 기념품</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=12804317209011909989" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>나카스 2-6-10. 명란젓·명란 파스타소스·기념품.</p>
+                  <p class="alt"><b>차별점</b> — 명란 제조사 직영 본점. 백화점 식품관보다 품목 많고 09:00부터 영업. <b>추천</b> — 첫날 구매 후 숙소 냉장고 보관, 마지막 날 짐 감소.</p>
+                  
+                  <p class="addr">주소 · 2-chōme-6-10 Nakasu, Hakata Ward, Fukuoka, 810-8629</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/mentaiko-3.jpg" alt="후쿠야 매장의 명란 제품 진열" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="yatai" data-kind="rec" data-lat="33.5899407" data-lng="130.4089399">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">6</span>
+              <h3>나카스 야타이 거리 <small>中洲屋台</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">식사</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 10분 · 0.7km</span></p>
+            <p class="sp-line"><b>점포별 18:00경–24:00</b> · 야키토리 · 오뎅 · 하카타 라멘</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=6478615020334360372" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>나카스 1-8 강변. 점포별 영업시간·휴무 상이, 현금 결제 위주.</p>
+                  <p class="alt">우천 시 좌석 감소 — 실내형 「나카스 야타이 요코초」(18:00–01:00) 대체.</p>
+                  
+                  <p class="addr">주소 · 1 Chome-8 Nakasu, Hakata Ward, Fukuoka, 810-0801</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/yatai-3.jpg" alt="밤의 나카스 야타이 거리" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="donki" data-kind="rec" data-shop="1" data-lat="33.5939851" data-lng="130.4058456">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">7</span>
+              <h3>돈키호테 나카스점 <small>ドン・キホーテ 中洲店</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 3분 · 0.2km</span></p>
+            <p class="sp-line"><b>24시간</b> · 물 · 간식 · 생활용품</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=11140194501566150277" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>나카스 3-7-24. 소규모 매장. 물·간식·과자·생활용품.</p>
+                  <p class="alt"><b>차별점</b> — 숙소에서 도보 3분, 24시간, 층 이동 없이 한 바퀴. 품목·재고는 텐진 본점보다 적고 뷰티·의약품 선택 폭이 좁음. <b>추천</b> — 밤늦게·아침 일찍 물·간식·간단한 선물. 면세는 여권 필요, 야간 계산 대기 길어짐.</p>
+                  
+                  <p class="addr">주소 · 3-chōme-7-24 Nakasu, Hakata Ward, Fukuoka, 810-0801</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/donki-1.jpg" alt="돈키호테 나카스점 입구" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="kawanosoba" data-kind="rec" data-lat="33.5918359" data-lng="130.4079121">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">8</span>
+              <h3>가와노소바 <small>川のそば</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">야식</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 6분 · 0.5km</span></p>
+            <p class="sp-line"><b>18:00–03:00</b> · 닭 육수 소바</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=5001729230069467742" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>나카스 2-4-17. 닭 육수 소바, 구글 4.8(리뷰 2,266).</p>
+                  
+                  <div class="px"><img src="./assets/kawanosoba-3.jpg" alt="가와노소바" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-0801 Fukuoka, Hakata Ward, Nakasu, 2-chōme−4−１７ 中栄ビル 1F</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/kawanosoba-1.jpg" alt="가와노소바 매장 내부" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="oukyoza" data-kind="rec" data-lat="33.591863599999996" data-lng="130.4073124">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">9</span>
+              <h3>왕교자 <small>王餃子</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">야식</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 6분 · 0.4km</span></p>
+            <p class="sp-line"><b>17:30–01:00 · 일 휴무</b> · 하카타 쇼유라멘 · 군만두</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=4347087812275751478" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>나카스 2-5-9. 1964년 개업, 하카타 쇼유라멘·군만두.</p>
+                  <p class="alt">가와노소바와 도보 2분 — 한 코스로 묶기 가능.</p>
+                  
+                  <p class="addr">주소 · 〒810-0801 Fukuoka, Hakata Ward, Nakasu, 2-chōme−5−９ 三田ビル</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/oukyoza-1.jpg" alt="왕교자 군만두" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="yanagibashi" data-kind="rec" data-lat="33.5829564" data-lng="130.40845249999998">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">10</span>
+              <h3>야나기바시 연합시장 <small>柳橋連合市場</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">시장</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 22분 · 1.5km · 택시 12분</span></p>
+            <p class="sp-line"><b>09:00–17:00 · 일 휴무</b> · 시장 · 명란 · 가마보코</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=1475070098750848996" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>하루요시 1-5. 명란·가마보코·과일·건어물. 30–40분 소요.</p>
+                  <p class="alt">관광지화되지 않은 골목 시장 — 소액 현금 준비.</p>
+                  <div class="px"><img src="./assets/yanagibashi-2.jpg" alt="야나기바시 연합시장" loading="lazy" /></div>
+                  <p class="addr">주소 · 1 Chome-5 Haruyoshi, Chuo Ward, Fukuoka, 810-0003</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/yanagibashi-1.jpg" alt="야나기바시 연합시장의 생선 가게" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="mutsukado" data-kind="rec" data-lat="33.5821833" data-lng="130.3962493">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">11</span>
+              <h3>무츠카도 <small>Bakery Mutsukado</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">카페</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 26분 · 1.8km · 택시 14분</span><span class="rt">지하철 中洲川端→薬院 15분·390엔(환승 1회), 薬院역에서 도보 8분</span></p>
+            <p class="sp-line"><b>10:00–20:00 · 일 휴무</b> · 시나몬 토스트 · 커피</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=209244289935861578" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>야쿠인 2-15-2. 두꺼운 식빵 시나몬 토스트.</p>
+                  <p class="alt">B.B.B POTTERS 11:00 오픈 전 대기 장소로 사용. 점심은 카네토라 츠케멘.</p>
+                  <div class="px"><img src="./assets/mutsukado-2.jpg" alt="무츠카도" loading="lazy" /></div>
+                  <p class="addr">주소 · 2-chōme-15-2 Yakuin, Chuo Ward, Fukuoka, 810-0022</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/mutsukado-1.jpg" alt="무츠카도의 시나몬 토스트" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="tenjin" data-kind="rec" data-shop="1" data-lat="33.5913757" data-lng="130.3988893">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">12</span>
+              <h3>텐진 지하상가 <small>天神地下街</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 10분 · 0.7km</span></p>
+            <p class="sp-line"><b>10:00–20:00</b> · 쇼핑 · 우천 대응</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=12006416572707283355" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>텐진 2-1 지하. 이와타야 신관 B2F 「더 콘란 숍」, 파르코 5F 프랑프랑. 화장품·의류·생활잡화.</p>
+                  <p class="alt"><b>차별점</b> — 이와타야·다이마루·미쓰코시·파르코 지하와 연결. 비·한파에 지상 이동 없이 백화점 4곳을 잇는 동선. <b>추천</b> — 우천일 텐진 쇼핑의 기본 축.</p>
+                  <p class="addr">주소 · 〒810-0001 Fukuoka, Chuo Ward, Tenjin, 2-chōme−1, 地下1・2・3号</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/chikagai-2.jpg" alt="텐진 지하상가 통로" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="hyotan" data-kind="rec" data-lat="33.589633899999995" data-lng="130.3986846">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">13</span>
+              <h3>효탄 스시 텐진 본점 <small>ひょうたん寿司</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">식사</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 14분 · 1.0km · 택시 9분</span></p>
+            <p class="sp-line"><b>11:30–15:00 · 17:00–20:30 (토 –21:00)</b> · 현금 결제</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=1941832127262034526" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>텐진 2-10-20. 카네토라 대기 시 1순위 대안.</p>
+                  <p class="alt">회전초밥점은 솔라리아스테이지 B2F — 회전 빠름.</p>
+                  <div class="px"><img src="./assets/hyotan-3.jpg" alt="효탄 스시 텐진 본점" loading="lazy" /></div>
+                  <p class="addr">주소 · 2-chōme-10-20 Tenjin, Chuo Ward, Fukuoka, 810-0001</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/hyotan-1.jpg" alt="효탄 스시 텐진 본점" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="garden" data-kind="rec" data-shop="1" data-lat="33.589751899999996" data-lng="130.3947259">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">14</span>
+              <h3>다이묘 · 가든시티 <small>大名ガーデンシティ</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 16분 · 1.1km · 택시 6분</span><span class="rt">지하철 中洲川端→天神(1정거장, 210엔·2분) 후 天神역에서 도보 7분</span></p>
+            <p class="sp-line"><b>11:00–23:00</b> · 크리스마스 마켓 · 셀렉트숍</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=14541576820598408239" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>다이묘 2-6-50. 다이묘 크리스마스 마켓 11/13–12/25 (토 12:00–22:00, 무료).</p>
+                  <p class="alt"><b>차별점</b> — 백화점과 달리 소규모 편집숍·빈티지 골목 중심. 텐진 시청 서측 광장 마켓 11/14–12/26(토 12:00–23:00) 병행. <b>추천</b> — 셀렉트숍·골목 산책.</p>
+                  <div class="px"><img src="./assets/daimyo-1.jpg" alt="다이묘 · 가든시티" loading="lazy" /><img src="./assets/garden-2.jpg" alt="다이묘 · 가든시티" loading="lazy" /></div>
+                  <p class="addr">주소 · 2-chōme-6-50 Daimyō, Chuo Ward, Fukuoka, 810-0041</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/garden-1.jpg" alt="다이묘 가든시티 광장 크리스마스 마켓" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="kamaro" data-kind="rec" data-lat="33.5870996" data-lng="130.392486">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">15</span>
+              <h3>다이묘 야키토리 카마로 <small>大名焼鳥かまろ</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">식사</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 24분 · 1.7km · 택시 10분</span><span class="rt">지하철 中洲川端→天神(1정거장, 210엔·2분) 후 天神역에서 도보 14분</span></p>
+            <p class="sp-line"><b>17:00–01:00 (금·토 –03:00)</b> · 야키토리 · 좌석 적음</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=10494091013870406342" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>다이묘 1-9-14 2F. 꼬치 7–8개 + 한 잔, 2인 4,000–6,000엔. 구글 4.3.</p>
+                  <p class="alt">좌석 적음 — 전화 확인 092-406-8661. 대안: 곤베에칸 다이묘(17:00–23:00, 일 휴무), 도리사카바 나카스.</p>
+                  
+                  <p class="addr">주소 · 〒810-0041 Fukuoka, Chuo Ward, Daimyō, 1-chōme−9−１４ シティマンション大名 2階 別館</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/kamaro-3.jpg" alt="카마로의 야키토리 꼬치" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="canal" data-kind="rec" data-shop="1" data-lat="33.5896305" data-lng="130.41094780000003">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">16</span>
+              <h3>캐널시티 하카타 <small>CANAL CITY HAKATA</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 12분 · 0.8km</span></p>
+            <p class="sp-line"><b>10:00–21:00</b> · 쇼핑 · 기념품 마무리</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=16207815243977726417" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>스미요시 1-2-2. 기념품·의류·잡화 마무리, 5F 식당가, 분수 쇼.</p>
+                  <p class="alt"><b>차별점</b> — 2026-09-04 재개관한 이스트빌딩에 글로벌워크·라코레·로우야(국내 최대)·존에이트(진격의 거인 몰입형) 등 16개 매장. 유니클로 캐널시티점은 2023-04-27 폐점 — 의류는 미나 텐진·하카타역점 이용. <b>추천</b> — 우천 시 실내 동선, 귀국 전 기념품.</p>
+                  
+                  <p class="addr">주소 · 1-chōme-2-2 Sumiyoshi, Hakata Ward, Fukuoka, 812-0018</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/canal-1.jpg" alt="캐널시티 하카타 외관과 운하" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="unagi" data-kind="rec" data-lat="33.5926068" data-lng="130.4089564">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">17</span>
+              <h3>요시즈카 우나기야 나카스점 <small>吉塚うなぎ屋</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">식사</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 7분 · 0.5km</span></p>
+            <p class="sp-line"><b>10:00–21:00 · 수 휴무 (일 영업)</b> · 우나주</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=18295488444069659604" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>나카스 2-8-27. 우나주 1인 3,000–5,000엔.</p>
+                  <p class="alt">일요일 점심 12:00 입장 권장. 대기 시 캐널시티 5F 식당가, 하카타 잇소 본점.</p>
+                  <div class="px"><img src="./assets/unagi-3.jpg" alt="요시즈카 우나기야 나카스점" loading="lazy" /></div>
+                  <p class="addr">주소 · 2-chōme-8-27 Nakasu, Hakata Ward, Fukuoka, 810-0801</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/unagi-1.jpg" alt="요시즈카 우나기야 나카스점 입구" loading="lazy" />
+        </div>
+      </article>
+
+      <article class="spot" data-id="donki-tenjin" data-kind="rec" data-shop="1" data-lat="33.5863485" data-lng="130.3980199">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">18</span>
+              <h3>돈키호테 후쿠오카 텐진 본점 <small>ドン・キホーテ 福岡天神本店</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span><span class="tg">대형마트</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 19분 · 1.4km · 택시 10분</span><span class="rt">지하철 中洲川端→天神(1정거장, 210엔·2분) 후 天神역에서 도보 11분</span></p>
+            <p class="sp-line"><b>24시간</b> · 지하 1–5층 · 면세 카운터 5F · 대량 구매</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=8670716129066643802" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>이마이즈미 1-20-17. 매장 면적 2,000㎡, 지하 1층–지상 5층. 지하 1층 식품·주류, 1층 과자·식품, 2층 생활·가정용품, 3층 화장품·뷰티, 4층 의류·가방·잡화, 5층 캐릭터·선물·의약품·면세 카운터.</p>
+                  <p class="alt"><b>차별점</b> — 나카스점 소규모 매장과 달리 층별 품목 분리, 뷰티·의약품·과자 품목 최다. 면세 계산을 5층에서 한 번에. <b>추천</b> — 선물·화장품·약 대량 구매일. 면세는 당일 5,000엔 이상, 여권 지참. 저녁 피크에는 면세 줄이 길어질 수 있음.</p>
+                  <div class="px"><img src="./assets/donki-tenjin-2.jpg" alt="돈키호테 후쿠오카 텐진 본점 매장" loading="lazy" /><img src="./assets/donki-tenjin-3.jpg" alt="돈키호테 후쿠오카 텐진 본점 매장" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-0021 Fukuoka, Chuo Ward, Imaizumi, 1-chōme−20−17</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/donki-tenjin-1.jpg" alt="돈키호테 후쿠오카 텐진 본점 외관" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="iwataya" data-kind="rec" data-shop="1" data-lat="33.588842" data-lng="130.397425">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">19</span>
+              <h3>이와타야 본점 <small>岩田屋本店</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span><span class="tg">백화점</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 16분 · 1.1km · 택시 7분</span><span class="rt">지하철 中洲川端→天神(1정거장, 210엔·2분) 후 지하상가 경유 도보 6분</span></p>
+            <p class="sp-line"><b>10:00–20:00</b> · 본관·신관 · 바오바오·손수건·지하 식품관</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=16321166511239445850" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>텐진 2-5-35. 본관·신관 두 동. 1F 화장품·인터내셔널 부티크, 2F 여성잡화·손수건·패션소품, 4F 이세이미야케·플리츠플리즈, 5F 남성, 7F 대형 행사장·서점·문喫. 신관 1F 바오바오 이세이미야케, 신관 B2 페이러·라이프스타일. 본관 B2–B1 식품관(화과자·반찬·명란·베이커리).</p>
+                  <p class="alt"><b>차별점</b> — 텐진 백화점 중 바오바오·이세이미야케 매장 보유, 손수건·패션소품 매장이 본관 2F에 모여 있음. 다이마루와 도보 5분이라 연속 방문 가능. <b>추천</b> — 바오바오·손수건·지하 식품 선물. 지하 식품관은 20:00, 상층은 19:00 마감 안내.</p>
+                  <div class="px"><img src="./assets/iwataya-2.jpg" alt="이와타야 본점 매장" loading="lazy" /><img src="./assets/iwataya-3.jpg" alt="이와타야 본점 매장" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-8680 Fukuoka, Chuo Ward, Tenjin, 2-chōme−5−35</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/iwataya-1.jpg" alt="이와타야 본점 입구" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="daimaru" data-kind="rec" data-shop="1" data-lat="33.5886461" data-lng="130.4011817">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">20</span>
+              <h3>다이마루 후쿠오카 텐진점 <small>大丸福岡天神店</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span><span class="tg">백화점</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 13분 · 1.0km · 택시 7분</span><span class="rt">지하철 中洲川端→天神(1정거장, 210엔·2분) 후 지하상가 직결 (본관 B2)</span></p>
+            <p class="sp-line"><b>10:00–20:00</b> · 본관·동관·엘가라 · 화장품·식품관</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=14777074030141287736" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>텐진 1-4-1. 본관·동관·엘가라 3개 동. 본관 B2–B1 식품관, 1F 화장품(샤넬·디올·입생로랑 등), 2–5F 패션, 8F 이벤트홀. 동관 B1 MUJI, 동관 2F 몽쿠레르, 동관 6F 식당가.</p>
+                  <p class="alt"><b>차별점</b> — 이와타야 옆, 데파코스 브랜드 수가 가장 많음. 동관 B2 식품관은 2026-11–12 리뉴얼(24개 브랜드). 상층은 19:00, 식품관·저층은 20:00 마감 — 저녁 쇼핑은 지하 중심. <b>추천</b> — 화장품·식품 선물, 이와타야와 연속 방문.</p>
+                  <div class="px"><img src="./assets/daimaru-2.jpg" alt="다이마루 후쿠오카 텐진점 매장" loading="lazy" /><img src="./assets/daimaru-3.jpg" alt="다이마루 후쿠오카 텐진점 식품관" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-8717 Fukuoka, Chuo Ward, Tenjin, 1-chōme−4−1</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/daimaru-3.jpg" alt="다이마루 후쿠오카 텐진점 지하 식품관" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="hankyu" data-kind="rec" data-shop="1" data-lat="33.589364" data-lng="130.4198378">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">21</span>
+              <h3>하카타 한큐 <small>博多阪急 · JR 하카타시티</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span><span class="tg">백화점</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 26분 · 1.8km · 택시 11분</span><span class="rt">지하철 中洲川端→博多(공항선 2정거장, 210엔·5분) 후 지하 통로 도보 3분</span></p>
+            <p class="sp-line"><b>10:00–20:00 (금·토 B1–4F 21:00)</b> · 하카타역 직결 · B1 식품관</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=14575801725057795308" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>하카타역 중앙가 1-1, JR 하카타시티. B1 「우마치카!」 식품관 — 명란(야마야·후쿠사야·후쿠타로·시마모토), 디저트(가토페스타하라다·슈가버터노키·앙리샤르팡티에·히요코), 프드코트 「한큐 우마카 식당」. 1F 화장품·인터내셔널 부티크(루이비통·에르메스·구찌), 2F 남성·면세 카운터, 7F 리빙·베이비, 8F 행사장.</p>
+                  <p class="alt"><b>차별점</b> — 하카타역 직결 — 비·짐이 많은 귀국일에도 지상 이동 없이 쇼핑·식사. 지하 식품관이 명란·디저트 선물에 가장 넓음. 포켓몬센터는 하카타마루이 2F(도보 3분), 닌텐도는 아뮤플라자 8F. <b>추천</b> — 귀국일 오전 선물 구매.</p>
+                  <div class="px"><img src="./assets/hankyu-2.jpg" alt="하카타 한큐 매장" loading="lazy" /><img src="./assets/hankyu-3.jpg" alt="하카타 한큐 매장" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒812-0012 Fukuoka, Hakata Ward, Hakataekichūōgai, 1−1</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/hankyu-1.jpg" alt="JR 하카타시티 하카타 한큐 외관" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="parco" data-kind="rec" data-shop="1" data-lat="33.5907445" data-lng="130.3986652">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">22</span>
+              <h3>후쿠오카 파르코 <small>福岡PARCO</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span><span class="tg">캐릭터·잡화</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 12분 · 0.8km · 택시 7분</span><span class="rt">지하철 中洲川端→天神(1정거장, 210엔·2분) 후 天神역 7번 출구 직결</span></p>
+            <p class="sp-line"><b>10:00–20:30</b> · 본관·신관 · 캐릭터 굿즈 · 2027-02-28 폐관 예정</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=5083421680458460640" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>텐진 2-11-1. 본관·신관. 8F 「텐진 캐러파크」(키디랜드) 안 지이카와란도, 5F 프랑프랑. 젊은 층 브랜드·캐릭터 굿즈·잡화 중심.</p>
+                  <p class="alt"><b>차별점</b> — 백화점 3곳보다 30분 늦은 20:30 마감, 캐릭터·서브컬처 굿즈 비중 높음. 텐진역 7번 출구 직결. 2027-02-28 폐관 예정 — 이번 여행이 마지막 방문 기회. <b>추천</b> — 지이카와·캐릭터 굿즈, 저녁 쇼핑.</p>
+                  <div class="px"><img src="./assets/parco-2.jpg" alt="후쿠오카 파르코 매장" loading="lazy" /><img src="./assets/parco-3.jpg" alt="후쿠오카 파르코 매장" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-0001 Fukuoka, Chuo Ward, Tenjin, 2-chōme−11−1</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/parco-1.jpg" alt="후쿠오카 파르코 외관" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="uniqlo-mina" data-kind="rec" data-shop="1" data-lat="33.5928118" data-lng="130.3984263">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">23</span>
+              <h3>유니클로 미나 텐진 <small>ユニクロ 天神店 · ミーナ天神 1–2F</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span><span class="tg">패션</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 10분 · 0.7km · 택시 6분</span><span class="rt">지하철 中洲川端→天神(1정거장, 210엔·2분) 후 天神역에서 도보 3분</span></p>
+            <p class="sp-line"><b>10:00–20:00</b> · 규슈 최대 860평 · UTme!·FLOWER·리페어</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=1349263199392547077" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>텐진 4-3-8 미나 텐진 1–2층. 매장 면적 약 860평(규슈 최대). 1F 여성, 2F 남성·키즈·베이비. UTme! 프린트(약 15분), UNIQLO FLOWER(규슈 첫), RE.UNIQLO STUDIO 리페어·리메이크(500엔~).</p>
+                  <p class="alt"><b>차별점</b> — 하카타역 구내점보다 큰 단독 매장, 콜라보·한정 라인 물량 많음. 같은 건물 3F GU, 4F 로프트, 7F 북오프 슈퍼바자르, B1 마츠모토키요시 — 한 동에서 원스톱. <b>추천</b> — 기본 의류·키즈·UTme 기념 티셔츠.</p>
+                  <div class="px"><img src="./assets/uniqlo-mina-2.jpg" alt="유니클로 미나 텐진 매장" loading="lazy" /><img src="./assets/uniqlo-mina-3.jpg" alt="유니클로 미나 텐진 매장" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒810-0001 Fukuoka, Chuo Ward, Tenjin, 4-chōme−3−8 ミーナ天神 1・2階</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/uniqlo-mina-1.jpg" alt="유니클로 미나 텐진 매장" loading="lazy" />
+        </div>
+      </article>
+      <article class="spot" data-id="uniqlo-hakata" data-kind="rec" data-shop="1" data-lat="33.589138" data-lng="130.4210226">
+        <div class="sp-top">
+          <div class="sp-main">
+            <div class="sp-hd">
+              <span class="no rec">24</span>
+              <h3>유니클로 아뮤에스트 하카타 <small>ユニクロ アミュエスト博多 · JR 하카타시티</small></h3>
+            </div>
+            <div class="sp-tags"><span class="tg k-rec">가볼 만한 곳</span><span class="tg">쇼핑</span><span class="tg">패션</span></div>
+            <p class="sp-route"><b>숙소에서</b><span class="rt">도보 27분 · 1.9km · 택시 15분</span><span class="rt">지하철 中洲川端→博多(공항선 2정거장, 210엔·5분) 후 하카타역 구내 도보 3분</span></p>
+            <p class="sp-line"><b>10:00–21:00</b> · 하카타역 구내 · 캐널시티점 폐점 대체</p>
+            <div class="sp-act">
+              <a class="mp" href="https://maps.google.com/?cid=9074171771574216233" target="_blank" rel="noopener">구글 지도</a>
+              <details class="more"><summary>자세히</summary>
+                <div class="dbody">
+                  <p>하카타역 중앙가 1-1, JR 하카타시티 아뮤에스트. 남성·여성·키즈 기본 라인. 21:00까지 — 텐진점(20:00)보다 1시간 길게.</p>
+                  <p class="alt"><b>차별점</b> — 지하철 2정거장·역 구내라 비 오는 날 이동 최소. 규모는 미나 텐진보다 작아 콜라보·한정 물량 적음. 캐널시티 하카타점은 2023-04-27 폐점(이스트빌딩은 2026-09-04 재개관, 유니클로 미입점) — 숙소 도보권 유니클로는 없음. <b>추천</b> — 하카타역 경유 일정의 짧은 구매.</p>
+                  <div class="px"><img src="./assets/uniqlo-hakata-2.jpg" alt="유니클로 아뮤에스트 하카타 매장" loading="lazy" /><img src="./assets/uniqlo-hakata-3.jpg" alt="유니클로 아뮤에스트 하카타 매장" loading="lazy" /></div>
+                  <p class="addr">주소 · 〒812-0012 Fukuoka, Hakata Ward, Hakataekichūōgai, 1−1 JR博多シティ</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <img class="sp-th" src="./assets/uniqlo-hakata-1.jpg" alt="유니클로 아뮤에스트 하카타 매장" loading="lazy" />
+        </div>
+      </article>
+
+    </div>
+
+    <p class="mnote">이동 시간은 숙소에서 출발했을 때의 예상 시간이에요. 도보·택시는 교통 상황에 따라 달라질 수 있어요. 쇼핑 스팟 영업시간은 백화점 층별로 다를 수 있으니 방문 전에 확인해 주세요.</p>
+
+    <noscript>
+      <div class="card" style="margin-top:12px; border-color:#f2c9c3; background:#fff8f7">
+        <p class="note" style="margin:0; color:#b9382a"><b>지금은 지도와 필터를 불러오지 못했어요.</b> 목록은 전체 순서(1–24)대로 보여 드려요.</p>
+      </div>
+    </noscript>
+
+  </div>
+</section>
+
+<!-- ══════════ 탭 3 · 정산 ══════════ -->
+<section class="pane" id="pane-money">
+  <div class="wrap">
+
+    <div class="ph">
+      <span class="k">03</span>
+      <h2>경비 정산</h2>
+      <p>결제자와 분담 방식을 고르면 정산 금액이 계산돼요</p>
+    </div>
+
+    <noscript>
+      <div class="card" style="margin-bottom:12px; border-color:#f2c9c3; background:#fff8f7">
+        <p class="note" style="margin:0; color:#b9382a"><b>지금은 정산을 불러오지 못했어요.</b> 페이지를 새로 연 뒤 다시 시도해 주세요.</p>
+      </div>
+    </noscript>
+
+    <!-- 정산 결과 히어로 -->
+    <div class="hero2" id="settleHero">
+      <p class="lbl">정산 결과</p>
+      <div class="transfer" id="sTransfer">
+        <span class="who" id="sFrom">나</span><span class="ar">→</span><span class="who" id="sTo">동행</span>
+      </div>
+      <div class="heroamt" id="sAmount">₩0</div>
+      <p class="hcap" id="sCap">지출을 추가하면 자동으로 계산돼요</p>
+      <p class="hcap" id="sNote" hidden style="color:var(--muted2); margin-top:2px"></p>
+
+      <div class="hstats">
+        <div class="hstat"><b>총 지출</b><span id="sTotal">₩0</span></div>
+        <div class="hstat"><b>1인 평균 부담</b><span id="sAvg">₩0</span></div>
+        <div class="hstat"><b>엔화 결제</b><span id="sJpy">¥0</span></div>
+        <div class="hstat"><b>원화 결제</b><span id="sKrw">₩0</span></div>
+      </div>
+
+      <div class="hbtns">
+        <button class="btn primary" type="button" id="sCopy">정산 내역 복사</button>
+        <button class="btn ghost" type="button" id="sShowText">텍스트로 보기</button>
+      </div>
+
+      <div id="sTextBox" hidden style="margin-top:10px">
+        <textarea class="copyta" id="sText" readonly aria-label="정산 내역 텍스트"></textarea>
+        <p class="note" style="margin-top:5px">복사가 안 되면 텍스트를 길게 눌러 복사해 주세요.</p>
+      </div>
+
+      <div class="people" id="sPeople"></div>
+      <div class="catsum" id="sCats"></div>
+    </div>
+
+    <!-- 입력 -->
+    <div class="card" style="margin-top:12px">
+      <p class="cl" id="formTitle">지출 추가</p>
+
+      <form class="exform" id="exForm" novalidate>
+        <div class="fld">
+          <div class="amtbox">
+            <span class="cu" id="curSign">¥</span>
+            <input id="exAmount" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="금액" />
+            <div class="cursel" role="group" aria-label="통화">
+              <label><input type="radio" name="excur" value="JPY" checked /><span>¥</span></label>
+              <label><input type="radio" name="excur" value="KRW" /><span>₩</span></label>
+            </div>
+          </div>
+          <p class="conv" id="exConv">환산 <b>₩0</b></p>
+        </div>
+
+        <div class="fld">
+          <input id="exLabel" type="text" placeholder="항목명 (선택) · 예: 케이카 모츠나베" autocomplete="off" aria-label="항목명" />
+        </div>
+
+        <div class="fld">
+          <span class="fl">카테고리</span>
+          <div class="opts g3" id="exCats">
+            <label><input type="radio" name="excat" value="food" checked /><span>🍽️ 식비</span></label>
+            <label><input type="radio" name="excat" value="shop" /><span>🛍️ 쇼핑</span></label>
+            <label><input type="radio" name="excat" value="move" /><span>🚕 교통</span></label>
+            <label><input type="radio" name="excat" value="stay" /><span>🏨 숙소·항공</span></label>
+            <label><input type="radio" name="excat" value="etc" /><span>💡 기타</span></label>
+          </div>
+        </div>
+
+        <div class="fld">
+          <span class="fl">날짜</span>
+          <div class="opts g4" id="exDays">
+            <label><input type="radio" name="exday" value="pre" checked /><span>사전</span></label>
+            <label><input type="radio" name="exday" value="d1" /><span>12/4 금</span></label>
+            <label><input type="radio" name="exday" value="d2" /><span>12/5 토</span></label>
+            <label><input type="radio" name="exday" value="d3" /><span>12/6 일</span></label>
+          </div>
+        </div>
+
+        <div class="fld">
+          <span class="fl">결제자</span>
+          <div class="who2" id="exPay">
+            <label><input type="radio" name="expayer" value="0" checked /><span id="exP1">나</span></label>
+            <label><input type="radio" name="expayer" value="1" /><span id="exP2">동행</span></label>
+          </div>
+        </div>
+
+        <div class="fld">
+          <span class="fl">분담 방식</span>
+          <div class="splits" id="exSplit">
+            <label><input type="radio" name="exsplit" value="half" checked />
+              <span class="sp"><b>반반 분담</b><i>총액 50:50</i></span></label>
+            <label><input type="radio" name="exsplit" value="other" />
+              <span class="sp"><b>전액 대납</b><i id="dOther">상대 몫 대납 · 상대 전액 상환</i></span></label>
+            <label><input type="radio" name="exsplit" value="mine" />
+              <span class="sp"><b>개인 지출</b><i id="dMine">정산 제외</i></span></label>
+          </div>
+        </div>
+
+        <div class="fbtns">
+          <button class="btn primary" type="submit" id="exSubmit">지출 추가</button>
+          <button class="btn ghost" type="button" id="exCancel" hidden>취소</button>
+          <button class="btn danger" type="button" id="exDelete" hidden>삭제</button>
+        </div>
+        <p class="msg" id="exMsg" role="status"></p>
+      </form>
+    </div>
+
+    <!-- 내역 -->
+    <div class="card" style="margin-top:12px">
+      <p class="cl">🧾 지출 내역 <span id="exCount" style="font-size:11.5px; letter-spacing:0; color:var(--muted); font-weight:700"></span></p>
+      <div class="lgrid" id="exList"></div>
+      <p class="lhint">항목을 누르면 수정하거나 삭제할 수 있어요.</p>
+    </div>
+
+    <!-- 설정 -->
+    <details class="set">
+      <summary>환율 · 정산 초기화</summary>
+      <div class="setbody">
+        <label style="display:block; margin-top:12px">
+          <span class="fl">기준 환율 · 100엔 = ?원</span>
+          <input type="number" id="exRate" value="900" min="1" step="1" inputmode="numeric" />
+        </label>
+        <p class="note">엔화 결제액을 이 환율로 원화로 바꿔 합산해요. 실제 카드 청구액과는 차이가 있을 수 있어요.</p>
+        <button class="btn danger sm" type="button" id="exReset" style="margin-top:12px">정산 내역 전체 삭제</button>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>장소 정보와 영업시간은 방문 전에 한 번 더 확인해 주세요. 사진은 각 장소에서 공개한 사진이며 실제 모습과 다를 수 있어요.</p>
+    <div class="footmeta">
+      <span>숙소 · 미쓰이 가든 호텔 나카스</span>
+      <span>항공 · OZ134 / OZ133</span>
+      <span>2026.12.04–12.06 · 성인 2명</span>
+    </div>
+    <a class="totop" href="#top">↑ 맨 위로</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 탭 · 필터 보조 (탭 전환 자체는 CSS로 동작) ───────── */
+  var bar = document.querySelector('.tabbar');
+
+  function scrollToBar() {
+    if (!bar) return;
+    var top = bar.getBoundingClientRect().top + window.pageYOffset;
+    if (window.pageYOffset > top + 2) window.scrollTo(0, top);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tabin'), function (r) {
+    r.addEventListener('change', function () {
+      scrollToBar();
+      try { sessionStorage.setItem('fukuoka2026-tab', r.id); } catch (e) {}
+    });
+  });
+
+  (function restoreTab() {
+    var hash = (location.hash || '').replace('#', '');
+    var map = { money: 'tab-money', plan: 'tab-plan', info: 'tab-info' };
+    var id = null;
+    try { id = sessionStorage.getItem('fukuoka2026-tab'); } catch (e) {}
+    if (hash && map[hash]) id = map[hash];
+    var el = id && document.getElementById(id);
+    if (el && !el.checked) el.checked = true;
+  })();
+
+  /* ── 공유 상태 · 설정 · 공지사항 ───────── */
+  function cleanName(v, i) {
+    var s = String(v || '').trim();
+    if (!s) return i === 0 ? '나' : '동행';
+    if (s === '여행자 1') return i === 0 ? '나' : '동행';
+    if (s === '여행자 2') return '동행';
+    return s;
+  }
+  /* 공유 시트(Google Apps Script 웹 앱) 기본 주소 — 일행은 설정 없이 바로 열면 된다. */
+  var DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxVzClm4awqUHzTe5Q-m8F5fWM83coP6rh2K4U-DYXluoWD9ntYNrIdewQ3EacBM4Q_Eg/exec';
+  var FK = window.FK = {
+    KEY: 'fukuoka2026-shared-v1',
+    DEFAULT_URL: DEFAULT_SHEET_URL,
+    names: ['나', '동행'],
+    sheetUrl: DEFAULT_SHEET_URL,
+    notices: [],
+    hooks: [],
+    savedAt: null,
+    load: function () {
+      var d = null;
+      try { d = JSON.parse(localStorage.getItem(this.KEY) || 'null'); } catch (e) { d = null; }
+      if (d && typeof d === 'object') {
+        if (Array.isArray(d.names)) {
+          this.names = [cleanName(d.names[0], 0), cleanName(d.names[1], 1)];
+        }
+        var storedUrl = typeof d.sheetUrl === 'string' ? d.sheetUrl.trim() : '';
+        this.sheetUrl = storedUrl || this.DEFAULT_URL;
+        if (Array.isArray(d.notices)) this.notices = d.notices.filter(function (n) { return n && n.text; });
+        if (d.savedAt) this.savedAt = d.savedAt;
+      }
+      return this;
+    },
+    save: function () {
+      try {
+        localStorage.setItem(this.KEY, JSON.stringify({
+          names: this.names, sheetUrl: this.sheetUrl, notices: this.notices, savedAt: this.savedAt
+        }));
+      } catch (e) {}
+    },
+    emit: function () {
+      this.hooks.forEach(function (f) { try { f(); } catch (e) {} });
+    },
+    get: function (params, ok, fail) {
+      var u = String(this.sheetUrl || '').trim();
+      if (!u) { if (fail) fail('URL 미연결'); return; }
+      var q = u + (u.indexOf('?') >= 0 ? '&' : '?') + params + '&t=' + Date.now();
+      fetch(q, { method: 'GET', redirect: 'follow' })
+        .then(function (r) { return r.text(); })
+        .then(function (t) { var d = JSON.parse(t); if (d && d.ok === false) throw new Error(d.error || '시트 오류'); ok(d); })
+        .catch(function (e) { if (fail) fail((e && e.message) || '연결 실패'); });
+    },
+    post: function (payload, ok, fail) {
+      var u = String(this.sheetUrl || '').trim();
+      if (!u) { if (fail) fail('URL 미연결'); return; }
+      fetch(u, {
+        method: 'POST', redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.text(); })
+        .then(function (t) { var d = JSON.parse(t); if (d && d.ok === false) throw new Error(d.error || '시트 오류'); if (ok) ok(d); })
+        .catch(function (e) { if (fail) fail((e && e.message) || '저장 실패'); });
+    }
+  };
+  FK.load();
+
+  var $id = function (i) { return document.getElementById(i); };
+  function fmtAt(iso) {
+    var d = new Date(iso || Date.now());
+    if (isNaN(d.getTime())) return '';
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function normNotice(n) {
+    if (!n || typeof n !== 'object') return null;
+    var text = String(n.text || '').trim();
+    if (!text) return null;
+    return {
+      id: String(n.id || ('n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6))),
+      author: cleanName(n.author, 0),
+      text: text,
+      at: n.at || new Date().toISOString()
+    };
+  }
+
+  /* ── 설정 · 여행자 이름 · 구글 시트 URL ─────────── */
+  (function settingsModule() {
+    var n1 = $id('setName1'), n2 = $id('setName2'), url = $id('setSheetUrl');
+    var msg = $id('setMsg');
+    if (!n1 || !n2 || !url) return;
+    n1.value = FK.names[0];
+    n2.value = FK.names[1];
+    url.value = FK.sheetUrl;
+
+    function say(t, err) {
+      if (!msg) return;
+      msg.textContent = t || '';
+      msg.className = 'msg' + (err ? ' err' : '');
+    }
+    function applyNames() {
+      var a = n1.value.trim() || '나', b = n2.value.trim() || '동행';
+      FK.names = [a, b];
+      n1.value = a; n2.value = b;
+      FK.emit();
+      say('저장했어요');
+    }
+    /* 시트 → 화면 단방향 읽기. 페이지를 여는 것만으로는 시트에 아무것도 쓰지 않는다.
+       (새 브라우저·일행 기기에서 빈 데이터가 시트를 덮어쓰는 일을 막는다.) */
+    var pullTries = 0;
+    function pull(silent) {
+      if (!FK.sheetUrl) { say('연결된 시트가 없어요'); return; }
+      if (!silent) say('불러오는 중…');
+      FK.get('action=all', function (d) {
+        pullTries = 0;
+        var sheetNames = d.config && Array.isArray(d.config.names) ? d.config.names : [];
+        var s1 = String(sheetNames[0] || '').trim(), s2 = String(sheetNames[1] || '').trim();
+        if (s1 || s2) {
+          FK.names = [cleanName(s1, 0), cleanName(s2, 1)];
+          n1.value = FK.names[0]; n2.value = FK.names[1];
+        }
+
+        if (Array.isArray(d.notices)) {
+          FK.notices = d.notices.map(normNotice).filter(Boolean);
+        }
+
+        if (Array.isArray(d.expenses) && window.FKapplyExpenses) {
+          window.FKapplyExpenses(d.expenses);
+        }
+
+        FK.savedAt = new Date().toISOString();
+        FK.save(); FK.emit();
+        say((silent ? '공유 시트 연결됨 · ' : '최신 내용을 불러왔어요 · ') + fmtAt(FK.savedAt));
+      }, function (e) {
+        if (pullTries < 2) { pullTries++; setTimeout(function () { pull(silent); }, 1200 * pullTries); return; }
+        say('시트를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+      });
+    }
+
+    $id('setSave').addEventListener('click', function () {
+      applyNames();
+      FK.sheetUrl = url.value.trim() || FK.DEFAULT_URL;
+      url.value = FK.sheetUrl;
+      FK.save();
+      say('저장했어요');
+      if (FK.sheetUrl) {
+        FK.post({ action: 'config.save', config: { names: FK.names } }, function () {
+          say('저장했어요');
+          pull(true);
+        }, function (e) { say('저장했어요. 공유 연결을 확인해 주세요.', true); });
+      } else {
+        FK.emit();
+      }
+    });
+    $id('setSync').addEventListener('click', function () { pull(); });
+    $id('setClear').addEventListener('click', function () {
+      if (!window.confirm('시트 주소를 기본 연결 주소로 되돌릴까요?')) return;
+      FK.sheetUrl = FK.DEFAULT_URL;
+      url.value = FK.sheetUrl;
+      FK.save(); FK.emit();
+      say('기본 주소로 되돌렸어요');
+      pull(true);
+    });
+    n1.addEventListener('change', function () { applyNames(); FK.save(); });
+    n2.addEventListener('change', function () { applyNames(); FK.save(); });
+
+    /* 새로 연 화면에서도 시트 데이터를 바로 불러온다. */
+    if (FK.sheetUrl) setTimeout(function () { pull(true); }, 300);
+  })();
+
+  /* ── 공지사항 ─────────────────────────────────── */
+  (function noticeModule() {
+    var listEl = $id('noticeList'), input = $id('noticeInput');
+    var saveBtn = $id('noticeSave'), cancelBtn = $id('noticeCancel');
+    var msg = $id('noticeMsg'), countEl = $id('noticeCount');
+    var a1 = $id('ntA1'), a2 = $id('ntA2');
+    if (!listEl || !input) return;
+    var editId = null;
+
+    function say(t, err) {
+      if (!msg) return;
+      msg.textContent = t || '';
+      msg.className = 'msg' + (err ? ' err' : '');
+    }
+    function authorIdx() {
+      var r = document.querySelector('input[name="ntauthor"]:checked');
+      return r && r.value === '1' ? 1 : 0;
+    }
+    function render() {
+      if (a1) a1.textContent = FK.names[0];
+      if (a2) a2.textContent = FK.names[1];
+      var items = FK.notices.slice().sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+      listEl.innerHTML = items.length ? items.map(function (n) {
+        return '<div class="nt" data-id="' + esc(n.id) + '">' +
+          '<div class="nt-h"><b>' + esc(n.author) + '</b><span>' + fmtAt(n.at) + '</span></div>' +
+          '<p class="nt-b">' + esc(n.text) + '</p>' +
+          '<div class="nt-a"><button class="mp" type="button" data-act="edit">수정</button><button class="mp" type="button" data-act="del">삭제</button></div>' +
+          '</div>';
+      }).join('') : '<div class="empty"><p class="em-t">아직 공지가 없어요</p><p class="em-s">일행과 공유할 내용을 남겨 보세요.</p></div>';
+      if (countEl) {
+        countEl.hidden = !items.length;
+        countEl.textContent = items.length + '개';
+      }
+    }
+    function reset() {
+      editId = null;
+      input.value = '';
+      saveBtn.textContent = '등록';
+      if (cancelBtn) cancelBtn.hidden = true;
+      say('');
+    }
+
+    saveBtn.addEventListener('click', function () {
+      var text = input.value.trim();
+      if (!text) { say('내용을 입력해 주세요', true); input.focus(); return; }
+      var editing = !!editId;
+      var item = {
+        id: editId || ('n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)),
+        author: FK.names[authorIdx()],
+        text: text,
+        at: new Date().toISOString()
+      };
+      var hit = -1;
+      for (var k = 0; k < FK.notices.length; k++) if (FK.notices[k].id === item.id) hit = k;
+      if (hit >= 0) FK.notices[hit] = item; else FK.notices.push(item);
+      FK.save(); render(); reset();
+      say(editing ? '수정했어요' : '등록했어요');
+      if (FK.sheetUrl) {
+        FK.post({ action: 'notice.save', notice: item }, function () { render(); }, function (e) {
+          say('저장했어요. 공유 반영은 잠시 후 다시 시도해 주세요.', true);
+        });
+      }
+    });
+    if (cancelBtn) cancelBtn.addEventListener('click', function () { reset(); });
+
+    listEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+      if (!btn) return;
+      var row = btn.closest('.nt');
+      var id = row && row.getAttribute('data-id');
+      if (!id) return;
+      var it = FK.notices.filter(function (n) { return n.id === id; })[0];
+      if (!it) return;
+      if (btn.getAttribute('data-act') === 'edit') {
+        editId = id;
+        input.value = it.text;
+        var ridx = FK.names.indexOf(it.author) === 1 ? 1 : 0;
+        var radio = document.querySelector('input[name="ntauthor"][value="' + ridx + '"]');
+        if (radio) radio.checked = true;
+        saveBtn.textContent = '수정 저장';
+        if (cancelBtn) cancelBtn.hidden = false;
+        input.focus();
+        if (input.scrollIntoView) input.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      if (!window.confirm('공지사항을 삭제할까요?')) return;
+      FK.notices = FK.notices.filter(function (n) { return n.id !== id; });
+      FK.save(); render(); say('삭제했어요');
+      if (FK.sheetUrl) {
+        FK.post({ action: 'notice.delete', id: id }, null, function (e) {
+          say('삭제했어요. 공유 반영은 잠시 후 다시 시도해 주세요.', true);
+        });
+      }
+    });
+
+    FK.hooks.push(render);
+    render();
+  })();
+
+  /* ── 체크리스트 ─────────────────────────────────── */
+  var CKEY = 'fukuoka2026-checks-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#ckList input'));
+  var ckState = {};
+  try { ckState = JSON.parse(localStorage.getItem(CKEY) || '{}') || {}; } catch (e) { ckState = {}; }
+  function ckRender() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+    var bEl = document.getElementById('ckBar'), tEl = document.getElementById('ckTxt');
+    if (bEl) bEl.style.width = pct + '%';
+    if (tEl) tEl.textContent = done + ' / ' + boxes.length;
+  }
+  boxes.forEach(function (b) {
+    if (ckState[b.value]) b.checked = true;
+    b.addEventListener('change', function () {
+      ckState[b.value] = b.checked;
+      try { localStorage.setItem(CKEY, JSON.stringify(ckState)); } catch (e) {}
+      ckRender();
+    });
+  });
+  ckRender();
+
+  /* ── 장소 지도 · 필터 · 번호 ──────────────────────── */
+  (function mapModule() {
+    var wrap = document.querySelector('.mapwrap');
+    var box = document.getElementById('tripMap');
+    var list = document.getElementById('spotList');
+    if (!wrap || !box || !list) return;
+
+    var cards = Array.prototype.slice.call(list.querySelectorAll('.spot'));
+    if (!cards.length) return;
+
+    var HOTEL = { lat: 33.5940589, lng: 130.4042863 };
+    var spots = cards.map(function (c) {
+      var h3 = c.querySelector('.sp-hd h3');
+      var nm = h3 ? (h3.childNodes[0] && h3.childNodes[0].textContent || '').trim() : '';
+      return {
+        el: c, id: c.getAttribute('data-id'), kind: c.getAttribute('data-kind'),
+        shop: c.getAttribute('data-shop') === '1',
+        lat: parseFloat(c.getAttribute('data-lat')), lng: parseFloat(c.getAttribute('data-lng')),
+        name: nm, no: c.querySelector('.no')
+      };
+    });
+
+    var state = { filter: 'all', sel: null };
+    var map = null, hotelMarker = null;
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.fch .chip'));
+    var resetBtn = document.getElementById('fReset');
+    var listTitle = document.getElementById('listTitle');
+    var mapFail = document.getElementById('mapFail');
+
+    function byId(id) {
+      for (var i = 0; i < spots.length; i++) if (spots[i].id === id) return spots[i];
+      return null;
+    }
+    function visible() {
+      var out = spots.filter(function (s) {
+        if (state.filter === 'all') return true;
+        if (state.filter === 'shop') return s.shop;
+        return s.kind === state.filter;
+      });
+      if (state.sel) out = out.filter(function (s) { return s.id === state.sel; });
+      return out;
+    }
+    function label() {
+      if (state.sel) {
+        var s = byId(state.sel);
+        return s ? '선택 1곳 · ' + s.name : '선택 1곳';
+      }
+      if (state.filter === 'must') return '꼭 갈 곳 ' + spots.filter(function (x) { return x.kind === 'must'; }).length + '곳';
+      if (state.filter === 'rec') return '가볼 만한 곳 ' + spots.filter(function (x) { return x.kind === 'rec'; }).length + '곳';
+      if (state.filter === 'shop') return '쇼핑 ' + spots.filter(function (x) { return x.shop; }).length + '곳';
+      return '전체 ' + spots.length + '곳';
+    }
+
+    function icon(num, cls, big) {
+      var size = big ? 26 : 22;
+      return L.divIcon({
+        className: 'mpin-wrap',
+        html: '<span class="mpin ' + cls + '">' + num + '</span>',
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2]
+      });
+    }
+
+    function draw() {
+      var vis = visible();
+      var keep = {};
+      vis.forEach(function (s, i) { keep[s.id] = i + 1; });
+
+      cards.forEach(function (c) {
+        var id = c.getAttribute('data-id');
+        var on = keep[id] > 0;
+        if (on) {
+          c.hidden = false;
+          c.classList.toggle('sel', state.sel === id);
+        } else {
+          c.hidden = true;
+          c.classList.remove('sel');
+        }
+      });
+
+      vis.forEach(function (s) {
+        if (s.no) s.no.textContent = keep[s.id];
+        if (s.marker) {
+          s.marker.setIcon(icon(keep[s.id], s.kind + (state.sel === s.id ? ' sel' : '')));
+          s.marker.setZIndexOffset(state.sel === s.id ? 1000 : 0);
+        }
+      });
+
+      chips.forEach(function (b) {
+        var f = b.getAttribute('data-f');
+        var on = !state.sel && f === state.filter;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (resetBtn) resetBtn.hidden = !state.sel;
+      if (listTitle) listTitle.textContent = label();
+
+      if (!map) return;
+      spots.forEach(function (s) {
+        var on = keep[s.id] > 0;
+        if (on && !map.hasLayer(s.marker)) s.marker.addTo(map);
+        if (!on && map.hasLayer(s.marker)) map.removeLayer(s.marker);
+      });
+      var pts = vis.map(function (s) { return [s.lat, s.lng]; });
+      pts.push([HOTEL.lat, HOTEL.lng]);
+      if (pts.length === 1) {
+        map.setView(pts[0], 15);
+      } else {
+        map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: state.sel ? 16 : 15.5 });
+      }
+    }
+
+    function initMap() {
+      if (map) { map.invalidateSize(); return; }
+      if (!window.L) {
+        if (mapFail) mapFail.hidden = false;
+        box.style.display = 'none';
+        return;
+      }
+      map = L.map(box, { scrollWheelZoom: false, zoomSnap: 0.5, maxZoom: 17, attributionControl: true });
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16, maxNativeZoom: 16,
+        attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      hotelMarker = L.marker([HOTEL.lat, HOTEL.lng], {
+        icon: icon('🏨', 'hotel', true), zIndexOffset: -1000, keyboard: false, title: '숙소'
+      }).addTo(map).bindTooltip('숙소 · 미쓰이 가든 호텔 후쿠오카 나카스', { direction: 'top', offset: [0, -14] });
+
+      spots.forEach(function (s) {
+        s.marker = L.marker([s.lat, s.lng], { icon: icon('', s.kind), keyboard: false });
+        s.marker.on('click', function () { select(s.id, true); });
+      });
+
+      map.on('click', function () { if (state.sel) { state.sel = null; draw(); } });
+      draw();
+      setTimeout(function () { map.invalidateSize(); draw(); }, 120);
+    }
+
+    function scrollToMap() {
+      var top = wrap.getBoundingClientRect().top + window.pageYOffset - 58;
+      if (Math.abs(window.pageYOffset - top) > 40) window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+    function scrollToCard(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > window.innerHeight - 20) {
+        var top = el.getBoundingClientRect().top + window.pageYOffset - 70;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    }
+
+    function select(id, fromPin) {
+      if (state.sel === id) {
+        state.sel = null;
+      } else {
+        var s = byId(id);
+        if (!s) return;
+        state.sel = id;
+      }
+      draw();
+      if (state.sel) {
+        if (fromPin) scrollToCard(byId(state.sel).el);
+        else scrollToMap();
+      }
+    }
+
+    chips.forEach(function (b) {
+      if (!b.hasAttribute('data-f')) return;
+      b.addEventListener('click', function () {
+        state.filter = b.getAttribute('data-f');
+        state.sel = null;
+        draw();
+      });
+    });
+    if (resetBtn) resetBtn.addEventListener('click', function () { state.sel = null; draw(); });
+
+    cards.forEach(function (c) {
+      c.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a, summary, details, button')) return;
+        select(c.getAttribute('data-id'));
+      });
+    });
+
+    var planRadio = document.getElementById('tab-plan');
+    function onTabChange() {
+      if (!planRadio.checked) return;
+      initMap();
+      if (map) setTimeout(function () { map.invalidateSize(); }, 60);
+    }
+    if (planRadio) planRadio.addEventListener('change', onTabChange);
+    Array.prototype.forEach.call(document.querySelectorAll('label[for="tab-plan"]'), function (l) {
+      l.addEventListener('click', function () { setTimeout(onTabChange, 0); });
+    });
+    window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
+    if (planRadio && planRadio.checked) initMap();
+    draw();
+  })();
+
+  /* ── 정산 ───────────────────────────────────────── */
+  var KEY = 'fukuoka2026-expenses-v1';
+  var DEF = { rate: 900 };
+  var CAT = { food: ['🍽️', '식비'], shop: ['🛍️', '쇼핑'], move: ['🚕', '교통'], stay: ['🏨', '숙소·항공'], etc: ['💡', '기타'] };
+  var DAY = { pre: ['사전', '출발 전'], d1: ['12/4', '금'], d2: ['12/5', '토'], d3: ['12/6', '일'] };
+  var ORDER = ['pre', 'd1', 'd2', 'd3'];
+  var OLDDAY = { '사전결제': 'pre', '1일차 12/4': 'd1', '2일차 12/5': 'd2', '3일차 12/6': 'd3' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('exForm');
+  if (!form) return;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function comma(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function won(n) { return '₩' + comma(n); }
+  function yen(n) { return '¥' + comma(n); }
+  function num(v) {
+    var s = String(v == null ? '' : v).replace(/[^0-9.]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function uid() { return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function normItem(it) {
+    if (!it || typeof it !== 'object') return null;
+    var amt = Number(it.amount);
+    if (!(amt > 0)) return null;
+    return {
+      id: typeof it.id === 'string' && it.id ? it.id : uid(),
+      day: DAY[it.day] ? it.day : (OLDDAY[it.day] || 'pre'),
+      cat: CAT[it.cat] ? it.cat : 'etc',
+      label: String(it.label || ''),
+      payer: Number(it.payer) === 1 ? 1 : 0,
+      amount: amt,
+      cur: it.cur === 'KRW' ? 'KRW' : 'JPY',
+      split: it.split === 'other' ? 'other' : (it.split === 'mine' ? 'mine' : 'half')
+    };
+  }
+
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+    var d = null;
+    if (raw) { try { d = JSON.parse(raw); } catch (e) { d = null; } }
+    if (!d) return { rate: DEF.rate, items: [] };
+    return {
+      rate: Number(d.rate) > 0 ? Number(d.rate) : DEF.rate,
+      items: (Array.isArray(d.items) ? d.items : []).map(normItem).filter(Boolean)
+    };
+  }
+
+  var state = load();
+  var ui = { cur: 'JPY', cat: 'food', day: 'pre', payer: 0, split: 'half', edit: null };
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function pushExpenses() {
+    if (!FK.sheetUrl) return;
+    FK.post({ action: 'expenses.replace', expenses: state.items }, null, function () {});
+  }
+  window.FKapplyExpenses = function (items) {
+    state.items = (Array.isArray(items) ? items : []).map(normItem).filter(Boolean);
+    save();
+    renderAll();
+  };
+  window.FKgetExpenses = function () { return state.items.slice(); };
+  function nm(i) { var s = String(FK.names[i] || '').trim(); return s || (i === 0 ? '나' : '동행'); }
+  function other(i) { return nm(1 - i); }
+  function krwOf(it) { return it.cur === 'KRW' ? it.amount : it.amount * state.rate / 100; }
+  function shares(it) {
+    var k = krwOf(it);
+    if (it.split === 'mine') return [0, 0];
+    if (it.split === 'other') return it.payer === 0 ? [0, k] : [k, 0];
+    return [k / 2, k / 2];
+  }
+
+  function totals() {
+    var t = { total: 0, shared: 0, personal: 0, jpy: 0, jpyK: 0, krw: 0,
+      paid: [0, 0], paidS: [0, 0], own: [0, 0], owed: [0, 0] };
+    state.items.forEach(function (it) {
+      var k = krwOf(it);
+      t.total += k;
+      t.paid[it.payer] += k;
+      if (it.split === 'mine') {
+        t.personal += k;
+        t.own[it.payer] += k;
+      } else {
+        t.shared += k;
+        t.paidS[it.payer] += k;
+      }
+      if (it.cur === 'JPY') { t.jpy += it.amount; t.jpyK += k; } else { t.krw += it.amount; }
+      var s = shares(it);
+      t.owed[0] += s[0]; t.owed[1] += s[1];
+    });
+    return t;
+  }
+
+  /* 히어로 · 사람 카드 · 카테고리 */
+  function renderHero() {
+    var t = totals();
+    var has = state.items.length > 0;
+    var bal0 = Math.round(t.paidS[0] - t.owed[0]);
+
+    $('sTotal').textContent = won(t.total);
+    $('sAvg').textContent = won(t.shared / 2);
+    $('sJpy').textContent = t.jpy ? yen(t.jpy) + ' → ' + won(t.jpyK) : '¥0';
+    $('sKrw').textContent = won(t.krw);
+
+    var tf = $('sTransfer'), amt = $('sAmount'), cap = $('sCap');
+
+    if (!has) {
+      tf.style.display = 'none';
+      amt.className = 'heroamt done';
+      amt.textContent = '₩0';
+      cap.textContent = '지출을 추가하면 자동으로 계산돼요';
+    } else if (bal0 === 0) {
+      tf.style.display = 'none';
+      amt.className = 'heroamt done';
+      amt.textContent = '₩0';
+      cap.textContent = '정산할 금액이 없어요';
+    } else {
+      var from = bal0 > 0 ? 1 : 0, to = bal0 > 0 ? 0 : 1;
+      tf.style.display = '';
+      $('sFrom').textContent = nm(from);
+      $('sTo').textContent = nm(to);
+      amt.className = 'heroamt';
+      amt.textContent = won(Math.abs(bal0));
+      cap.textContent = '이체 한 번이면 정산이 끝나요';
+    }
+
+    if (t.personal > 0) {
+      $('sNote').hidden = false;
+      $('sNote').textContent = '개인 지출 ' + won(t.personal) + ' · 정산 제외';
+    } else {
+      $('sNote').hidden = true;
+    }
+
+    $('sPeople').style.display = has ? '' : 'none';
+    $('sCats').style.display = has ? '' : 'none';
+
+    $('sPeople').innerHTML = [0, 1].map(function (i) {
+      var b = Math.round(t.paidS[i] - t.owed[i]);
+      var cls = b > 0 ? 'pos' : (b < 0 ? 'neg' : 'zero');
+      var lbl = b > 0 ? '받을 돈 +' + won(b) : (b < 0 ? '보낼 돈 −' + won(-b) : '차액 ₩0');
+      return '<div class="person"><div class="nm">' + esc(nm(i)) + '</div><dl>' +
+        '<div><dt>결제</dt><dd>' + won(t.paidS[i]) + '</dd></div>' +
+        '<div><dt>부담</dt><dd>' + won(t.owed[i]) + '</dd></div>' +
+        (t.own[i] > 0 ? '<div><dt>개인</dt><dd>' + won(t.own[i]) + '</dd></div>' : '') +
+        '</dl><div class="bal ' + cls + '">' + lbl + '</div></div>';
+    }).join('');
+
+    var byCat = {};
+    state.items.forEach(function (it) { byCat[it.cat] = (byCat[it.cat] || 0) + krwOf(it); });
+    var keys = Object.keys(byCat).sort(function (a, b) { return byCat[b] - byCat[a]; });
+    $('sCats').innerHTML = keys.length
+      ? keys.map(function (k) {
+          var c = CAT[k] || CAT.etc;
+          return '<span>' + c[0] + ' ' + c[1] + ' <b>' + won(byCat[k]) + '</b></span>';
+        }).join('')
+      : '';
+  }
+
+  /* 내역 */
+  function renderList() {
+    var box = $('exList');
+    var n = state.items.length;
+    $('exCount').textContent = n ? '· ' + n + '건' : '';
+
+    if (!n) {
+      box.innerHTML = '<div class="empty"><p class="em-t">아직 지출이 없어요</p><p class="em-s">사전 결제·식비·교통을 추가하면 자동으로 계산돼요.</p></div>';
+      return;
+    }
+
+    var html = '';
+    ORDER.forEach(function (d) {
+      var rows = state.items.filter(function (it) { return it.day === d; });
+      if (!rows.length) return;
+      var sum = rows.reduce(function (a, it) { return a + krwOf(it); }, 0);
+      var label = d === 'pre' ? '사전 결제 (출발 전)' : DAY[d][0] + ' ' + DAY[d][1];
+      html += '<div class="dgh"><b>' + esc(label) + '</b><span>' + won(sum) + '</span></div>';
+      rows.slice().reverse().forEach(function (it) {
+        var c = CAT[it.cat] || CAT.etc;
+        var how = it.split === 'other' ? '대납' : (it.split === 'mine' ? '개인' : '반반');
+        var cls = it.split === 'mine' ? ' class="per"' : '';
+        var label2 = it.label && it.label.trim() ? it.label : c[1];
+        html += '<button class="ex" type="button" data-id="' + esc(it.id) + '">' +
+          '<span class="exi">' + c[0] + '</span>' +
+          '<span><span class="exl">' + esc(label2) + '</span>' +
+          '<span class="exb"><b>' + esc(nm(it.payer)) + '</b><i' + cls + '>' + how + '</i></span></span>' +
+          '<span class="exa"><b>' + won(krwOf(it)) + '</b><i>' + (it.cur === 'JPY' ? yen(it.amount) : won(it.amount)) + '</i></span>' +
+          '</button>';
+      });
+    });
+    box.innerHTML = html;
+  }
+
+  function renderConv() {
+    var a = num($('exAmount').value);
+    var rate = state.rate;
+    $('curSign').textContent = ui.cur === 'JPY' ? '¥' : '₩';
+    if (!a) { $('exConv').innerHTML = '환산 <b>₩0</b>'; return; }
+    if (ui.cur === 'JPY') {
+      $('exConv').innerHTML = '원화 환산 <b>' + won(a * rate / 100) + '</b> <span style="color:var(--muted2)">· 100엔 = ' + comma(rate) + '원</span>';
+    } else {
+      $('exConv').innerHTML = '엔화로 <b>' + yen(a / rate * 100) + '</b> <span style="color:var(--muted2)">· 100엔 = ' + comma(rate) + '원</span>';
+    }
+  }
+
+  function splitText() {
+    $('dOther').textContent = other(ui.payer) + ' 몫 대납 · ' + other(ui.payer) + ' 전액 상환';
+    $('dMine').textContent = nm(ui.payer) + ' 개인 지출 · 정산 제외';
+  }
+
+  function renderNames() {
+    $('exP1').textContent = nm(0);
+    $('exP2').textContent = nm(1);
+    var s1 = $id('setName1'), s2 = $id('setName2');
+    if (s1 && s1 !== document.activeElement) s1.value = FK.names[0];
+    if (s2 && s2 !== document.activeElement) s2.value = FK.names[1];
+    splitText();
+  }
+
+  function renderAll() {
+    renderNames();
+    renderHero();
+    renderList();
+    renderConv();
+  }
+
+  function say(msg, isErr) {
+    var el = $('exMsg');
+    el.textContent = msg || '';
+    el.className = 'msg' + (isErr ? ' err' : '');
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast on';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = 'toast'; }, 2200);
+  }
+
+  /* 폼 상태 */
+  function setRadio(name, value) {
+    var el = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
+    if (el) el.checked = true;
+  }
+  function resetForm() {
+    ui.edit = null;
+    $('exAmount').value = '';
+    $('exLabel').value = '';
+    setRadio('excur', 'JPY'); ui.cur = 'JPY';
+    setRadio('excat', 'food'); ui.cat = 'food';
+    setRadio('exsplit', 'half'); ui.split = 'half';
+    $('exSubmit').textContent = '지출 추가';
+    $('formTitle').textContent = '지출 추가';
+    $('exCancel').hidden = true;
+    $('exDelete').hidden = true;
+    say('');
+    splitText();
+    renderConv();
+  }
+
+  function startEdit(id) {
+    var it = state.items.filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    ui.edit = id;
+    $('exAmount').value = it.amount;
+    $('exLabel').value = it.label || '';
+    ui.cur = it.cur; setRadio('excur', it.cur);
+    ui.cat = it.cat; setRadio('excat', it.cat);
+    ui.day = it.day; setRadio('exday', it.day);
+    ui.payer = it.payer; setRadio('expayer', String(it.payer));
+    ui.split = it.split; setRadio('exsplit', it.split);
+    $('exSubmit').textContent = '수정 저장';
+    $('formTitle').textContent = '지출 수정';
+    $('exCancel').hidden = false;
+    $('exDelete').hidden = false;
+    splitText();
+    renderConv();
+    var card = form.closest('.card');
+    if (card) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    say('수정 중이에요');
+  }
+
+  /* 이벤트 */
+  $('exAmount').addEventListener('input', renderConv);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="excur"]'), function (r) {
+    r.addEventListener('change', function () { ui.cur = r.value; renderConv(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="excat"]'), function (r) {
+    r.addEventListener('change', function () { ui.cat = r.value; });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="exday"]'), function (r) {
+    r.addEventListener('change', function () { ui.day = r.value; });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="expayer"]'), function (r) {
+    r.addEventListener('change', function () { ui.payer = Number(r.value) === 1 ? 1 : 0; splitText(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="exsplit"]'), function (r) {
+    r.addEventListener('change', function () { ui.split = r.value; });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var amount = num($('exAmount').value);
+    if (!(amount > 0)) { say('금액을 입력해 주세요.', true); $('exAmount').focus(); return; }
+    var label = $('exLabel').value.trim();
+    if (!label) label = (CAT[ui.cat] || CAT.etc)[1];
+
+    var item = {
+      id: ui.edit || uid(),
+      day: ui.day,
+      cat: ui.cat,
+      label: label,
+      payer: ui.payer,
+      amount: Math.round(amount * 100) / 100,
+      cur: ui.cur,
+      split: ui.split
+    };
+
+    if (ui.edit) {
+      state.items = state.items.map(function (x) { return x.id === ui.edit ? item : x; });
+      save(); resetForm(); renderAll(); pushExpenses();
+      toast('수정했어요 · ' + won(krwOf(item)));
+    } else {
+      state.items.push(item);
+      save();
+      $('exAmount').value = '';
+      $('exLabel').value = '';
+      renderAll(); pushExpenses();
+      toast('추가했어요 · ' + won(krwOf(item)));
+      say('');
+    }
+  });
+
+  $('exCancel').addEventListener('click', function () { resetForm(); });
+
+  $('exDelete').addEventListener('click', function () {
+    if (!ui.edit) return;
+    var it = state.items.filter(function (x) { return x.id === ui.edit; })[0];
+    if (!it) return;
+    if (!window.confirm('「' + (it.label || '이 항목') + '」을 삭제할까요?')) return;
+    state.items = state.items.filter(function (x) { return x.id !== ui.edit; });
+    save(); resetForm(); renderAll(); pushExpenses();
+    toast('삭제했어요');
+  });
+
+  $('exList').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-id]') : null;
+    if (!btn) return;
+    startEdit(btn.getAttribute('data-id'));
+  });
+
+  $('exRate').addEventListener('input', function () {
+    var v = num($('exRate').value);
+    if (v > 0) { state.rate = v; save(); renderHero(); renderConv(); }
+  });
+  $('exRate').addEventListener('blur', function () {
+    if (!(num($('exRate').value) > 0)) $('exRate').value = state.rate;
+  });
+
+  $('exReset').addEventListener('click', function () {
+    if (!window.confirm('지출 내역 ' + state.items.length + '건과 환율을 처음 상태로 되돌릴까요?')) return;
+    state = { rate: DEF.rate, items: [] };
+    save(); $('exRate').value = state.rate; resetForm(); renderAll();
+    pushExpenses();
+    toast('초기화했어요');
+  });
+
+  /* 정산 내역 텍스트 · 복사 */
+  function summaryText() {
+    var t = totals();
+    if (!state.items.length) {
+      return '[후쿠오카 2박 3일 정산]\n아직 기록된 지출이 없어요.';
+    }
+    var lines = [];
+    lines.push('후쿠오카 2박 3일 정산');
+    lines.push('');
+    lines.push('총 지출 ' + won(t.total) + (t.jpy ? ' (¥' + comma(t.jpy) + ' + ' + won(t.krw) + ')' : ''));
+    lines.push('· ' + nm(0) + ' 결제 ' + won(t.paid[0]) + ' / ' + nm(1) + ' 결제 ' + won(t.paid[1]));
+    lines.push('· 1인 평균 부담 ' + won(t.shared / 2));
+    if (t.personal > 0) lines.push('· 개인 지출 ' + won(t.personal) + '은 위 결제액에 포함, 정산에서는 제외');
+    lines.push('');
+
+    var bal0 = Math.round(t.paidS[0] - t.owed[0]);
+    if (bal0 === 0) lines.push('정산할 금액이 없어요');
+    else if (bal0 > 0) lines.push('송금 · ' + nm(1) + ' → ' + nm(0) + '  ' + won(Math.abs(bal0)));
+    else lines.push('송금 · ' + nm(0) + ' → ' + nm(1) + '  ' + won(Math.abs(bal0)));
+
+    lines.push('');
+    lines.push('─ 내역 (' + state.items.length + '건) ─');
+    ORDER.forEach(function (d) {
+      var rows = state.items.filter(function (it) { return it.day === d; });
+      if (!rows.length) return;
+      var dl = d === 'pre' ? '사전' : DAY[d][0];
+      rows.forEach(function (it) {
+        var how = it.split === 'other' ? '대납' : (it.split === 'mine' ? '개인' : '반반');
+        lines.push(dl + ' ' + (it.label || (CAT[it.cat] || CAT.etc)[1]) + ' · ' + nm(it.payer) + ' · ' + how +
+          ' · ' + (it.cur === 'JPY' ? yen(it.amount) : won(it.amount)) + ' (₩' + comma(krwOf(it)) + ')');
+      });
+    });
+    return lines.join('\n');
+  }
+
+  function showText() {
+    var ta = $('sText');
+    ta.value = summaryText();
+    $('sTextBox').hidden = false;
+    ta.focus();
+    ta.select();
+  }
+
+  $('sShowText').addEventListener('click', function () {
+    var box = $('sTextBox');
+    if (!box.hidden) { box.hidden = true; return; }
+    showText();
+  });
+
+  $('sCopy').addEventListener('click', function () {
+    var text = summaryText();
+    function ok() { toast('복사했어요'); }
+    function legacyCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var done = false;
+      try { done = document.execCommand && document.execCommand('copy'); } catch (e) { done = false; }
+      document.body.removeChild(ta);
+      return done;
+    }
+    function fallback() {
+      if (legacyCopy()) { ok(); return; }
+      showText();
+      toast('복사가 안 되면 아래 텍스트를 길게 눌러 복사해 주세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  renderAll();
+  FK.hooks.push(renderAll);
+  $('exRate').value = state.rate;
+})();
+</script>
+
+</body>
+</html>
